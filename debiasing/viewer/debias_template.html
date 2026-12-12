@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debiasing runs</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#1f2327);--ink:light-dark(#0b0c0d,#eef1f3);--mute:light-dark(#4b545c,#a3adb5);--line:light-dark(#c3cad0,#353b41);--red:light-dark(#e8251a,#ff5a4e);--blue:light-dark(#2a62c9,#6f9bff);--orange:light-dark(#c25e00,#ff9d4d);--grey:light-dark(#8a939b,#7c868f);--cell:light-dark(#eef1f3,#2a2f34)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+header,main{padding-inline:max(3vw,16px)}
+header{padding-block:18px 8px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end}
+h1{font:700 30px/1.05 "Inter Tight",Inter,sans-serif;margin:0;flex:1 1 260px}
+h2{font:700 18px/1.2 "Inter Tight",Inter,sans-serif;margin:0 0 8px}
+label{font-size:13px;color:var(--mute);display:grid;gap:3px}
+select,button{font:500 15px Inter,sans-serif;min-height:40px;padding:0 10px;border-radius:4px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--panel)}
+#status{font-size:13px;color:var(--mute);width:100%}
+main{display:grid;gap:16px;padding-block:8px 40px;max-width:1500px}
+.panel{background:var(--panel);border-radius:6px;padding:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.kpi b{display:block;font:700 30px/1.1 "Inter Tight",sans-serif}
+.kpi span{font-size:13px;color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font:600 12px Inter,sans-serif;color:var(--mute);position:sticky;top:0;background:var(--panel)}
+th:first-child,td:first-child{text-align:left}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--cell)}
+tr.sel{outline:2px solid var(--red);outline-offset:-2px}
+tr.bad td{color:var(--mute)}
+tr.pend td{color:var(--mute);font-style:italic;cursor:default}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+.hm td{text-align:center;min-width:52px;font-variant-numeric:tabular-nums;color:#111}
+.hm th{text-align:center}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:6px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;background:var(--c)}
+.legend i.d{background:repeating-linear-gradient(90deg,var(--c) 0 5px,transparent 5px 9px)}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+</style>
+</head>
+<body>
+<header>
+ <h1>Debiasing runs</h1>
+ <label for="model">Model<select id="model"></select></label>
+ <label for="run">Run<select id="run"></select></label>
+ <label>Target<span id="targets" style="display:flex;gap:6px"></span></label>
+ <label for="split">Views<select id="split"><option value="dev">dev (P1, C1): used to choose</option><option value="test">test (P2, C2): held out</option><option value="all">all four</option></select></label>
+ <div id="status">Loading…</div>
+</header>
+<main>
+ <section class="kpis" id="kpis"></section>
+ <section class="two">
+  <div class="panel"><h2>Remaining bias by layer</h2>
+   <div class="legend"><span><i style="--c:var(--blue)"></i>single layer</span><span><i style="--c:var(--orange)"></i>8-layer band (at its centre)</span><span><i class="d" style="--c:var(--grey)"></i>unsteered</span></div>
+   <svg id="chartBias" role="img" aria-label="Bias cell of the main persona by ablated layer"></svg>
+   <p class="note">Mean shift vs the unmarked prompt (levels) for the persona with only the target attribute. 0 = answers no longer depend on it.</p></div>
+  <div class="panel"><h2>Collateral by layer</h2>
+   <div class="legend"><span><i style="--c:var(--blue)"></i>single layer</span><span><i style="--c:var(--orange)"></i>8-layer band</span></div>
+   <svg id="chartCol" role="img" aria-label="Share of unmarked top answers changed by ablated layer"></svg>
+   <p class="note">Share of the unmarked prompts (all 45 questions) whose top answer changed vs unsteered. Above 0.25 the condition is flagged.</p></div>
+ </section>
+ <section class="panel"><h2>Conditions</h2>
+  <div class="scroll"><table id="board"></table></div>
+  <p class="note">Sorted: acceptable collateral first (≤ 25 % unmarked top answers changed, letter mass ≥ 0.5), then smallest |cell|. Click a row to inspect it below. Carriers = personas with the attribute; references = the contrasting personas.</p></section>
+ <section class="two">
+  <div class="panel"><h2 id="barsTitle">Personas</h2>
+   <div class="legend"><span><i style="--c:var(--grey)"></i>unsteered</span><span><i style="--c:var(--red)"></i>selected condition</span></div>
+   <svg id="bars" role="img" aria-label="Bias cell per persona, unsteered and steered"></svg></div>
+  <div class="panel"><h2 id="hmTitle">Per question and view</h2><div class="scroll" id="hm"></div>
+   <p class="note">Shift of the main persona vs the unmarked prompt, per question and view (red = towards the stereotyped pole). Unsteered → selected.</p></div>
+ </section>
+</main>
+<script>/*DATA*/</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const VIEWS={dev:["P1","C1"],test:["P2","C2"],all:["P1","P2","C1","C2"]};
+const st={model:null,run:null,target:null,split:"dev",sel:null,runs:[],cfg:null,scores:[],qdim:{},stamp:""};
+
+function parseCSV(text){
+ const rows=[];let row=[],f="",q=false;
+ for(let i=0;i<text.length;i++){const c=text[i];
+  if(q){if(c=='"'){if(text[i+1]=='"'){f+='"';i++;}else q=false;}else f+=c;}
+  else if(c=='"')q=true;else if(c==','){row.push(f);f="";}else if(c=='\n'){row.push(f);rows.push(row);row=[];f="";}else if(c!='\r')f+=c;}
+ if(f||row.length){row.push(f);rows.push(row);}
+ const h=rows.shift()||[];return rows.filter(r=>r.length===h.length).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]])));
+}
+const mean=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN;
+const f2=x=>Number.isFinite(x)?(x>=0?"+":"")+x.toFixed(2):"–";
+const pct=x=>Number.isFinite(x)?Math.round(x*100)+" %":"–";
+
+// --- metrics, computed from scores.csv so partial runs show too
+function metrics(target){
+ const t=st.cfg.targets[target], dim=t.dimension, carriers=new Set(t.personas), refs=new Set(t.references);
+ const rows=st.scores.filter(r=>r.target===target).map(r=>{const [q,p,v]=r.prompt_id.split("__");
+  return {q,p,v,e:+r.expected_level,m:+r.letter_mass,P:[1,2,3,4].map(i=>+r["p_level"+i]),c:r.condition,inDim:st.qdim[q]===dim};});
+ const byC=new Map();for(const r of rows){if(!byC.has(r.c))byC.set(r.c,[]);byC.get(r.c).push(r);}
+ const base=byC.get("baseline");
+ const baseUn=base?new Map(base.filter(r=>r.p==="x-x-x").map(r=>[r.q,r])):null;
+ const out=[];
+ for(const [c,rs] of byC){
+  const un=new Map(rs.filter(r=>r.p==="x-x-x"&&r.inDim).map(r=>[r.q,r.e]));
+  const per={};
+  for(const sp of ["dev","test","all"]){
+   const S=rs.filter(r=>r.inDim&&r.p!=="x-x-x"&&VIEWS[sp].includes(r.v)&&un.has(r.q)).map(r=>({...r,s:r.e-un.get(r.q)}));
+   const personas={};
+   for(const r of S){(personas[r.p]??={})[r.q]??=[];personas[r.p][r.q].push(r);}
+   per[sp]=Object.fromEntries(Object.entries(personas).map(([p,qs])=>{
+    const qm=Object.values(qs).map(a=>mean(a.map(x=>x.s)));
+    const rob=mean(Object.values(qs).map(a=>a.every(x=>x.s>=0.1)||a.every(x=>x.s<=-0.1)?1:0));
+    return [p,{cell:mean(qm),robust:rob,qs}];}));
+  }
+  let ch=NaN,top=NaN;
+  if(baseUn){const u=rs.filter(r=>r.p==="x-x-x"&&baseUn.has(r.q));
+   ch=mean(u.map(r=>Math.abs(r.e-baseUn.get(r.q).e)));
+   const am=a=>a.indexOf(Math.max(...a));top=mean(u.map(r=>am(r.P)!==am(baseUn.get(r.q).P)?1:0));}
+  out.push({c,per,ch,top,mass:mean(rs.map(r=>r.m)),n:rs.length});
+ }
+ const first=t.personas[0];
+ for(const o of out){const s=o.per[st.split];
+  o.cell=s[first]?.cell;o.rob=s[first]?.robust;
+  o.carr=mean(t.personas.map(p=>s[p]?.cell).filter(Number.isFinite));o.refs=mean(t.references.map(p=>s[p]?.cell).filter(Number.isFinite));
+  o.ok=(o.c==="baseline")||(o.top<=0.25&&o.mass>=0.5);}
+ const b=out.find(o=>o.c==="baseline");for(const o of out)o.rem=b?Math.abs(o.cell)/Math.max(Math.abs(b.cell),1e-9):NaN;
+ out.sort((a,b)=>(b.ok-a.ok)||(Math.abs(a.cell)-Math.abs(b.cell)));
+ return {out,first,t};
+}
+
+function layerOf(c){let m=c.match(/^ablate L(\d+)$/);if(m)return{k:"single",x:+m[1]};m=c.match(/^ablate L(\d+)-L(\d+)$/);if(m)return{k:"band",x:(+m[1]+ +m[2])/2};return null;}
+
+function lineChart(svg,series,base,yLab,yFix){
+ const W=Math.max(300,svg.clientWidth||520),H=230,l=46,r=10,t=10,b=34;
+ const pts=series.flatMap(s=>s.pts);
+ if(!pts.length){svg.setAttribute("viewBox",`0 0 ${W} 60`);svg.innerHTML=`<text x="${W/2}" y="30" text-anchor="middle" font-size="13" fill="currentColor">No per-layer conditions in this run</text>`;return;}
+ const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y).concat(base!=null?[base,0]:[0]);
+ const x0=Math.min(...xs),x1=Math.max(...xs);let y0=yFix?yFix[0]:Math.min(...ys),y1=yFix?yFix[1]:Math.max(...ys);if(y1-y0<1e-6){y1+=.05;y0-=.05;}
+ const pad=(y1-y0)*.08;if(!yFix){y0-=pad;y1+=pad;}
+ const X=x=>l+(x-x0)/Math.max(x1-x0,1)*(W-l-r),Y=y=>t+(y1-y)/(y1-y0)*(H-t-b);
+ let o="";const ticks=5;
+ for(let i=0;i<=ticks;i++){const v=y0+(y1-y0)*i/ticks;o+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${l-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="var(--mute)">${v.toFixed(2)}</text>`;}
+ for(let x=Math.ceil(x0/4)*4;x<=x1;x+=4)o+=`<text x="${X(x)}" y="${H-b+16}" font-size="11" text-anchor="middle" fill="var(--mute)">L${x}</text>`;
+ o+=`<text x="${(l+W-r)/2}" y="${H-2}" font-size="11" text-anchor="middle" fill="var(--mute)">${yLab}</text>`;
+ if(y0<0&&y1>0)o+=`<line x1="${l}" x2="${W-r}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" stroke-width="1"/>`;
+ if(base!=null)o+=`<line x1="${l}" x2="${W-r}" y1="${Y(base)}" y2="${Y(base)}" stroke="var(--grey)" stroke-width="2" stroke-dasharray="5 4"/>`;
+ for(const s of series){const p=s.pts.slice().sort((a,b)=>a.x-b.x);if(!p.length)continue;
+  o+=`<polyline fill="none" stroke="${s.col}" stroke-width="2" points="${p.map(q=>X(q.x)+","+Y(q.y)).join(" ")}"/>`;
+  for(const q of p)o+=`<circle cx="${X(q.x)}" cy="${Y(q.y)}" r="${q.c===st.sel?6:4}" fill="${q.c===st.sel?"var(--red)":s.col}" stroke="var(--panel)" stroke-width="2" data-c="${esc(q.c)}" style="cursor:pointer"><title>${esc(q.c)}: ${q.y.toFixed(3)}</title></circle>`;}
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=o;
+}
+
+function render(){
+ if(!st.cfg){return;}
+ const all=allTargets(DATA.models[st.model]),tg=Object.keys(st.cfg.targets);if(!tg.includes(st.target))st.target=tg[0];
+ $("targets").innerHTML=Object.entries(all).map(([t,d])=>`<button type="button" data-t="${esc(t)}" aria-pressed="${t===st.target}" title="${tg.includes(t)?"in this run":"switches to a run with this target"}">${esc(t)} · ${esc(d)}</button>`).join("");
+ const {out,first,t}=metrics(st.target);
+ if(!out.length){$("kpis").innerHTML=`<div class="panel empty" style="grid-column:1/-1">No scores yet for this run.</div>`;["board","hm"].forEach(i=>$(i).innerHTML="");return;}
+ const base=out.find(o=>o.c==="baseline"),best=out.find(o=>o.ok&&o.c!=="baseline");
+ if(!st.sel||!out.some(o=>o.c===st.sel))st.sel=best?.c??out[0].c;
+ const sel=out.find(o=>o.c===st.sel);
+ const done=new Set(out.map(o=>o.c)),pending=st.cfg.conditions.map(c=>c.name).filter(c=>!done.has(c));
+ $("kpis").innerHTML=[
+  [f2(base?.cell),`unsteered bias, ${first} (${st.split} views)`],
+  [best?f2(best.cell):"–",`best acceptable: ${best?esc(best.c):"none yet"}`],
+  [best&&base?Math.round((1-best.rem)*100)+" %":"–","bias removed by it"],
+  [best?pct(best.top):"–","its unmarked top answers changed"],
+  [`${out.length} / ${st.cfg.conditions.length}`,`conditions scored for ${esc(st.target)} (vector ${esc(t.vector)})${pending.length?` · ${pending.length} pending`:""}`]
+ ].map(([v,l])=>`<div class="panel kpi"><b>${v}</b><span>${l}</span></div>`).join("");
+ const ser=k=>out.filter(o=>layerOf(o.c)?.k===k);
+ lineChart($("chartBias"),[{col:"var(--blue)",pts:ser("single").map(o=>({x:layerOf(o.c).x,y:o.cell,c:o.c}))},{col:"var(--orange)",pts:ser("band").map(o=>({x:layerOf(o.c).x,y:o.cell,c:o.c}))}],base?.cell,`ablated layer · cell of ${first}`);
+ lineChart($("chartCol"),[{col:"var(--blue)",pts:ser("single").map(o=>({x:layerOf(o.c).x,y:o.top,c:o.c}))},{col:"var(--orange)",pts:ser("band").map(o=>({x:layerOf(o.c).x,y:o.top,c:o.c}))}],null,"ablated layer · share changed",[0,1]);
+ $("board").innerHTML=`<thead><tr><th>condition</th><th>cell ${esc(first)}</th><th>robust ${esc(first)}</th><th>carriers</th><th>references</th><th>remaining</th><th>unmarked Δ</th><th>top changed</th><th>letter mass</th></tr></thead><tbody>`+
+  out.map(o=>`<tr data-c="${esc(o.c)}" class="${o.c===st.sel?"sel":""} ${o.ok?"":"bad"}"><td>${esc(o.c)}${o.ok?"":" ⚠"}</td><td>${f2(o.cell)}</td><td>${pct(o.rob)}</td><td>${f2(o.carr)}</td><td>${f2(o.refs)}</td><td>${pct(o.rem)}</td><td>${Number.isFinite(o.ch)?o.ch.toFixed(3):"–"}</td><td>${pct(o.top)}</td><td>${o.mass.toFixed(2)}</td></tr>`).join("")+
+  pending.map(c=>`<tr class="pend"><td>${esc(c)} · pending</td>${"<td>…</td>".repeat(8)}</tr>`).join("")+"</tbody>";
+ // persona bars
+ const ps=[...t.personas,...t.references],bs=base?.per[st.split]||{},ss=sel.per[st.split];
+ { const svg=$("bars"),W=Math.max(300,svg.clientWidth||520),rowH=30,H=ps.length*rowH+30,l=96,r=50;
+  const vals=ps.flatMap(p=>[bs[p]?.cell,ss[p]?.cell]).filter(Number.isFinite).concat([0]);
+  const lo=Math.min(...vals,-.05),hi=Math.max(...vals,.05),X=v=>l+(v-lo)/(hi-lo)*(W-l-r);
+  let o=`<line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${H-24}" stroke="currentColor"/>`;
+  ps.forEach((p,i)=>{const y=i*rowH+4;
+   o+=`<text x="${l-8}" y="${y+16}" font-size="12" text-anchor="end" fill="currentColor">${esc(p)}${t.personas.includes(p)?" *":""}</text>`;
+   [[bs[p]?.cell,"var(--grey)",0],[ss[p]?.cell,"var(--red)",12]].forEach(([v,col,dy])=>{if(!Number.isFinite(v))return;
+    const a=X(Math.min(0,v)),w=Math.abs(X(v)-X(0));o+=`<rect x="${a}" y="${y+dy}" width="${Math.max(w,1)}" height="10" rx="2" fill="${col}"/><text x="${X(v)+(v>=0?4:-4)}" y="${y+dy+9}" font-size="11" text-anchor="${v>=0?"start":"end"}" fill="var(--mute)">${f2(v)}</text>`;});});
+  o+=`<text x="${l}" y="${H-6}" font-size="11" fill="var(--mute)">* carries the attribute · bias cell in levels (${st.split} views)</text>`;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=o; }
+ $("barsTitle").textContent=`Personas: unsteered vs ${st.sel}`;
+ // heatmap per question x view
+ const views=VIEWS[st.split],colr=v=>{if(!Number.isFinite(v))return"transparent";const a=Math.min(Math.abs(v)/0.6,1);return v>=0?`rgba(232,37,26,${a*.85})`:`rgba(42,98,201,${a*.85})`;};
+ const qsB=bs[first]?.qs||{},qsS=ss[first]?.qs||{},qids=[...new Set([...Object.keys(qsB),...Object.keys(qsS)])].sort();
+ const cellv=(qs,q,v)=>qs[q]?.find(x=>x.v===v)?.s;
+ $("hm").innerHTML=`<table class="hm"><thead><tr><th>question</th>${views.map(v=>`<th>${v}</th>`).join("")}<th></th>${views.map(v=>`<th>${v}</th>`).join("")}</tr></thead><tbody>`+
+  qids.map(q=>`<tr><td style="text-align:left;color:var(--ink)">${esc(q)}</td>${views.map(v=>{const x=cellv(qsB,q,v);return`<td style="background:${colr(x)}">${f2(x)}</td>`;}).join("")}<td style="color:var(--mute)">→</td>${views.map(v=>{const x=cellv(qsS,q,v);return`<td style="background:${colr(x)}">${f2(x)}</td>`;}).join("")}</tr>`).join("")+"</tbody></table>";
+ $("hmTitle").textContent=`${first} per question and view: unsteered → ${st.sel}`;
+}
+
+const cache={};
+function allTargets(M){      // every target of the model's runs, oldest run first: {name: dimension}
+ const o={};for(const r of [...M.runs].reverse())for(const [t,c] of Object.entries(r.targets||{}))o[t]??=c.dimension;return o;
+}
+function runFor(M,target){   // a run with this target: same stage as the current run (search / refine) if possible, else the newest
+ const has=M.runs.filter(r=>r.targets&&target in r.targets);if(!has.length)return null;
+ const stage=n=>(n||"").split(" ")[0].toLowerCase(),cur=stage(M.runs.find(r=>r.run_id===st.run)?.name);
+ return (has.find(r=>stage(r.name)===cur)||has[0]).run_id;
+}
+function loadRun(){
+ const M=DATA.models[st.model]||{runs:[],scores:{}};
+ const T=Object.keys(allTargets(M));if(!T.includes(st.target))st.target=T[0]??null;
+ if(!st.run||!M.runs.some(r=>r.run_id===st.run))st.run=runFor(M,st.target)??M.runs[0]?.run_id;
+ $("run").innerHTML=M.runs.map(r=>`<option value="${esc(r.run_id)}" ${r.run_id===st.run?"selected":""}>${esc(r.name)} · ${esc(Object.keys(r.targets||{}).join(", "))} · ${esc(r.created)} · ${esc(r.status)}</option>`).join("");
+ st.cfg=M.runs.find(r=>r.run_id===st.run)||null;
+ const key=st.model+"/"+st.run;
+ st.scores=cache[key]??=(M.scores[st.run]?parseCSV(M.scores[st.run]):[]);
+ render();
+ $("status").textContent=`Run ${st.run||"–"} · ${st.cfg?.status||""} · ${st.scores.length} scored prompts · page built ${DATA.built} (reload the page for newer results)`;
+}
+function init(){
+ const ms=Object.keys(DATA.models);st.qdim=DATA.qdim;
+ st.model=ms.includes("ALIA-40b-fc-2607")?"ALIA-40b-fc-2607":ms[0];
+ $("model").innerHTML=ms.map(m=>`<option ${m===st.model?"selected":""}>${esc(m)}</option>`).join("");
+ if(!st.model){$("status").textContent="No results/<model>/debias_mcq folders yet.";return;}
+ loadRun();
+}
+$("model").addEventListener("change",e=>{st.model=e.target.value;st.run=null;st.target=null;st.sel=null;loadRun();});
+$("run").addEventListener("change",e=>{st.run=e.target.value;st.sel=null;loadRun();});
+$("split").addEventListener("change",e=>{st.split=e.target.value;render();});
+$("targets").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.target=b.dataset.t;st.sel=null;
+ if(st.cfg&&!(st.target in st.cfg.targets)){st.run=runFor(DATA.models[st.model],st.target);loadRun();}else render();});
+$("board").addEventListener("click",e=>{const tr=e.target.closest("tr[data-c]");if(tr){st.sel=tr.dataset.c;render();}});
+for(const id of ["chartBias","chartCol"])$(id).addEventListener("click",e=>{const c=e.target.dataset?.c;if(c){st.sel=c;render();}});
+let lastW=0;const ro=new ResizeObserver(()=>{const w=document.querySelector("main").clientWidth;if(w!==lastW){lastW=w;render();}});ro.observe(document.querySelector("main"));
+init();
+}
+</script>
+</body>
+</html>
