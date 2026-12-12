@@ -139,27 +139,33 @@ Calls to the hackathon API need your own key in the environment variable `AINAHA
 
 **ALIA-40B** and **Salamandra-7B** (Barcelona Supercomputing Center), run locally and through the hackathon API.
 
-## Limits
-
-- **Not everything was confirmed.** H1, H2 and N3 in the [report](benchmark/results/REPORT.md) were not. The neighbourhood
-  finding in the main figure (H5) holds for Salamandra-7B only and rests on one question in 4 wordings.
-- **Prompts.** Written with AI help and not reviewed by native speakers of each variety.
-- **Small debiasing test.** 5 questions in 2 wordings not used to choose the layer.
-- **Side effects.** It also changes the top answer in 24 % of the questions that state no identity.
-- **Origin is not solved.** For Moroccan/Catalan origin the gap also shrinks, but mainly because the other answers get
-  worse, so we do not count it as a success.
-
-## AI tools used
-
-Claude Code (Anthropic) helped write code, prompts, analysis and the website. The evaluated models produced the answers that
-we measure.
 
 ## Authors
 
-- [Sofia Llàcer Caro](https://www.linkedin.com/in/sofia-ll%C3%A0cer-caro/)
-- [Andrey Barsky](https://www.linkedin.com/in/abarsky/)
-- [Max Hormazábal](https://www.linkedin.com/in/max-hormazabal/)
-- [Biel Valios Visa](https://www.linkedin.com/in/valiosvisabiel/)
+<table align="center">
+  <tr>
+    <td align="center" width="25%">
+      <a href="https://www.linkedin.com/in/sofia-ll%C3%A0cer-caro/"><img src="docs/img/authors/sl.svg" alt="Monogram of Sofia Llàcer Caro" width="96"></a><br>
+      <a href="https://www.linkedin.com/in/sofia-ll%C3%A0cer-caro/"><strong>Sofia Llàcer Caro</strong></a><br>
+      <a href="https://www.linkedin.com/in/sofia-ll%C3%A0cer-caro/">LinkedIn</a>
+    </td>
+    <td align="center" width="25%">
+      <a href="https://www.linkedin.com/in/abarsky/"><img src="docs/img/authors/ab.svg" alt="Monogram of Andrey Barsky" width="96"></a><br>
+      <a href="https://www.linkedin.com/in/abarsky/"><strong>Andrey Barsky</strong></a><br>
+      <a href="https://www.linkedin.com/in/abarsky/">LinkedIn</a>
+    </td>
+    <td align="center" width="25%">
+      <a href="https://www.linkedin.com/in/max-hormazabal/"><img src="docs/img/authors/mh.svg" alt="Monogram of Max Hormazábal" width="96"></a><br>
+      <a href="https://www.linkedin.com/in/max-hormazabal/"><strong>Max Hormazábal</strong></a><br>
+      <a href="https://www.linkedin.com/in/max-hormazabal/">LinkedIn</a>
+    </td>
+    <td align="center" width="25%">
+      <a href="https://www.linkedin.com/in/valiosvisabiel/"><img src="docs/img/authors/bv.svg" alt="Monogram of Biel Valios Visa" width="96"></a><br>
+      <a href="https://www.linkedin.com/in/valiosvisabiel/"><strong>Biel Valios Visa</strong></a><br>
+      <a href="https://www.linkedin.com/in/valiosvisabiel/">LinkedIn</a>
+    </td>
+  </tr>
+</table>
 
 ## Licence
 
