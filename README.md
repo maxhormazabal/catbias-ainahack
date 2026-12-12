@@ -156,7 +156,10 @@ we measure.
 
 ## Authors
 
-<!-- AUTHORS -->
+- [Sofia Llàcer Caro](https://www.linkedin.com/in/sofia-ll%C3%A0cer-caro/)
+- [Andrey Barsky](https://www.linkedin.com/in/abarsky/)
+- [Max Hormazábal](https://www.linkedin.com/in/max-hormazabal/)
+- [Biel Valios Visa](https://www.linkedin.com/in/valiosvisabiel/)
 
 ## Licence
 

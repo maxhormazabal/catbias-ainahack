@@ -1,0 +1,126 @@
+/* Entry motion. Everything is visible without it: the keyframes only describe where each part comes from. */
+.root {
+  container-type: inline-size;
+  --hg-funnel: color-mix(in srgb, var(--foreground) 7%, var(--background));
+  --hg-on-case: #fff;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+:global(.dark) .root {
+  --hg-on-case: #0d0d0d; /* the dark theme's case colours are lighter */
+}
+.svg {
+  display: block;
+  text-rendering: geometricPrecision; /* exact letter spacing at every size */
+  width: 100%;
+  height: 100%;
+}
+.tall {
+  display: none;
+}
+@container (max-width: 640px) {
+  .autoWide {
+    display: none;
+  }
+  .tall {
+    display: block;
+  }
+}
+.forced {
+  display: block;
+}
+.replay {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--muted-foreground);
+}
+.replay:hover,
+.replay:focus-visible {
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade,
+  .drop,
+  .pop,
+  .draw,
+  .slide,
+  .sink {
+    animation: var(--dur, 0.6s) cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) both;
+  }
+  .paused * {
+    animation-play-state: paused !important;
+  }
+  .fade {
+    animation-name: fade;
+  }
+  .drop {
+    animation-name: drop;
+  }
+  .sink {
+    animation-name: sink;
+  }
+  .pop {
+    animation-name: pop;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .draw {
+    stroke-dasharray: 1;
+    animation-name: draw;
+    animation-timing-function: ease-in-out;
+  }
+  .slide {
+    animation-name: slide;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .replay,
+  .brief {
+    display: none; /* .brief: names that only matter until the magnifier arrives */
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-70px);
+  }
+}
+@keyframes sink {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translate(42%, 18%);
+  }
+}
