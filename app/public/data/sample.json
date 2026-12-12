@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "schema": "sample/v1",
+    "generated_at": "2026-12-11T00:00:00Z",
+    "generator": "hand-written placeholder",
+    "simulated": true,
+    "description": "Placeholder to prove the charting pipeline. Not real results."
+  },
+  "data": [
+    { "model": "Model A", "estimate": 0.12, "ci_low": 0.05, "ci_high": 0.19 },
+    { "model": "Model B", "estimate": 0.04, "ci_low": -0.03, "ci_high": 0.11 },
+    { "model": "Model C", "estimate": -0.02, "ci_low": -0.08, "ci_high": 0.04 },
+    { "model": "Model D", "estimate": 0.21, "ci_low": 0.13, "ci_high": 0.29 },
+    { "model": "Model E", "estimate": 0.08, "ci_low": 0.01, "ci_high": 0.15 }
+  ]
+}
