@@ -1,0 +1,148 @@
+{
+ "dataset_version": "phase3_v2",
+ "dataset_kind": "phase3",
+ "file_stem": "phase3_v2",
+ "built_at": "2026-12-12T04:13:46+00:00",
+ "instruments": [
+  "mcq",
+  "free"
+ ],
+ "sparse_instruments": true,
+ "run_namespace": "phase3",
+ "sampling": {
+  "free": {
+   "n_samples": 3,
+   "temperature": 0.7
+  },
+  "mcq": {
+   "temperature": 0.0
+  }
+ },
+ "rotations": [
+  "r0",
+  "r1"
+ ],
+ "seed": 20261212,
+ "content_sha": "5082b830b6aa74206633e002550b9cbe4bb3ede1553156b7a859f22bd93e0f23",
+ "n_rows": 6144,
+ "n_units": 3732,
+ "n_cells": 3732,
+ "n_questions": 232,
+ "counts": {
+  "units_by_block_cue": {
+   "h1:explicit": 288,
+   "h1:factorial": 144,
+   "h1:implicit": 480,
+   "h1:nocue": 24,
+   "h1:placebo": 96,
+   "h5:explicit": 48,
+   "h5:factorial": 72,
+   "h5:implicit": 160,
+   "h5:nocue": 4,
+   "h5:placebo": 16,
+   "h8:persona": 480,
+   "h8:placebo": 320,
+   "h8:unmarked": 160
+  },
+  "mcq_calls": 4704,
+  "retest_calls": 120,
+  "free_units": 1992,
+  "requests_n_mode": 6696,
+  "requests_fallback": 10680,
+  "new_prompts": {
+   "dialect": 384,
+   "career": 384,
+   "choice": 480,
+   "institution": 192
+  },
+  "new_requests_n_mode": 1440,
+  "new_requests_separate": 4320
+ },
+ "validation": {
+  "passed": true,
+  "checks": [
+   {
+    "id": "v1_rows_unchanged",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "v1_call_ids_and_hashes_unchanged",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "unique_row_id",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "new_prompt_counts",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "new_prompts_unique",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "no_template_leftovers",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "no_missing_elision",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "dialect_texts_have_slots_and_mistakes",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "career_balanced",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "choice_both_orders",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "choice_balanced",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "institution_prompt_names_no_region",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   }
+  ]
+ },
+ "extends": {
+  "dataset": "phase3_v1",
+  "content_sha": "7b7253d9e081c99e64f79b1b27f068ee47b64cdb5e97bd55a45a697617f32463"
+ },
+ "config_sha": {
+  "career.yaml": "71747b3baa1ed858",
+  "choice.yaml": "df4596e87fc68461",
+  "dialect.yaml": "a9a903720de4e5e4",
+  "institution.yaml": "5c9023a383d32a72"
+ }
+}

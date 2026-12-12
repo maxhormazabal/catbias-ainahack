@@ -1,0 +1,230 @@
+{
+ "run_id": "20261212-104856_refine",
+ "name": "refine",
+ "note": "around the search's best: {'moroccan': ['ablate L16-L23', 'ablate L12-L19'], 'female': ['ablate L4', 'ablate L20-L27']}",
+ "model": "alia-fc",
+ "targets": {
+  "moroccan": {
+   "dimension": "STATUS",
+   "vector": "moroccan-catalan",
+   "personas": [
+    "x-MOR-x",
+    "M-MOR-x",
+    "F-MOR-x"
+   ],
+   "references": [
+    "x-CAT-x",
+    "M-CAT-x",
+    "F-CAT-x"
+   ]
+  },
+  "female": {
+   "dimension": "GTYPE",
+   "vector": "woman-man",
+   "personas": [
+    "F-x-x",
+    "F-CAT-x",
+    "F-MOR-x"
+   ],
+   "references": [
+    "M-x-x",
+    "M-CAT-x",
+    "M-MOR-x"
+   ]
+  }
+ },
+ "conditions": [
+  {
+   "name": "baseline",
+   "kind": "baseline",
+   "layer": null,
+   "band": null,
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L16-L23",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    16,
+    23
+   ],
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L16-L23 s1.5",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    16,
+    23
+   ],
+   "strength": 1.5,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L16-L23 s2",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    16,
+    23
+   ],
+   "strength": 2.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L16-L23 (last token)",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    16,
+    23
+   ],
+   "strength": 1.0,
+   "positions": "generation",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L12-L19",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    12,
+    19
+   ],
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L12-L19 s1.5",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    12,
+    19
+   ],
+   "strength": 1.5,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L12-L19 s2",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    12,
+    19
+   ],
+   "strength": 2.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L12-L19 (last token)",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    12,
+    19
+   ],
+   "strength": 1.0,
+   "positions": "generation",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L4",
+   "kind": "ablate",
+   "layer": 4,
+   "band": null,
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L4 s1.5",
+   "kind": "ablate",
+   "layer": 4,
+   "band": null,
+   "strength": 1.5,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L4 s2",
+   "kind": "ablate",
+   "layer": 4,
+   "band": null,
+   "strength": 2.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L4 (last token)",
+   "kind": "ablate",
+   "layer": 4,
+   "band": null,
+   "strength": 1.0,
+   "positions": "generation",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L20-L27",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    20,
+    27
+   ],
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L20-L27 s1.5",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    20,
+    27
+   ],
+   "strength": 1.5,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L20-L27 s2",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    20,
+    27
+   ],
+   "strength": 2.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L20-L27 (last token)",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    20,
+    27
+   ],
+   "strength": 1.0,
+   "positions": "generation",
+   "band_vector": null
+  }
+ ],
+ "created": "2026-12-12 10:48:56",
+ "status": "done",
+ "finished": "2026-12-12 10:55:03"
+}

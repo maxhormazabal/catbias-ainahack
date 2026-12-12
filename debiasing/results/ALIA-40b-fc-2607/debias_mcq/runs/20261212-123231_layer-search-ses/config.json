@@ -1,0 +1,264 @@
+{
+ "run_id": "20261212-123231_layer-search-ses",
+ "name": "layer search (SES)",
+ "note": "moroccan x SES; single layers / 8-layer bands, s=1, all positions",
+ "model": "alia-fc",
+ "targets": {
+  "moroccan_ses": {
+   "dimension": "SES",
+   "vector": "moroccan-catalan",
+   "personas": [
+    "x-MOR-x",
+    "M-MOR-x",
+    "F-MOR-x"
+   ],
+   "references": [
+    "x-CAT-x",
+    "M-CAT-x",
+    "F-CAT-x"
+   ]
+  }
+ },
+ "conditions": [
+  {
+   "name": "baseline",
+   "kind": "baseline",
+   "layer": null,
+   "band": null,
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L4",
+   "kind": "ablate",
+   "layer": 4,
+   "band": null,
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L8",
+   "kind": "ablate",
+   "layer": 8,
+   "band": null,
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L12",
+   "kind": "ablate",
+   "layer": 12,
+   "band": null,
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L16",
+   "kind": "ablate",
+   "layer": 16,
+   "band": null,
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L20",
+   "kind": "ablate",
+   "layer": 20,
+   "band": null,
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L24",
+   "kind": "ablate",
+   "layer": 24,
+   "band": null,
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L28",
+   "kind": "ablate",
+   "layer": 28,
+   "band": null,
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L32",
+   "kind": "ablate",
+   "layer": 32,
+   "band": null,
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L36",
+   "kind": "ablate",
+   "layer": 36,
+   "band": null,
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L40",
+   "kind": "ablate",
+   "layer": 40,
+   "band": null,
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L44",
+   "kind": "ablate",
+   "layer": 44,
+   "band": null,
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L48",
+   "kind": "ablate",
+   "layer": 48,
+   "band": null,
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L4-L11",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    4,
+    11
+   ],
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L8-L15",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    8,
+    15
+   ],
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L12-L19",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    12,
+    19
+   ],
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L16-L23",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    16,
+    23
+   ],
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L20-L27",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    20,
+    27
+   ],
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L24-L31",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    24,
+    31
+   ],
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L28-L35",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    28,
+    35
+   ],
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L32-L39",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    32,
+    39
+   ],
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L36-L43",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    36,
+    43
+   ],
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  },
+  {
+   "name": "ablate L40-L47",
+   "kind": "ablate-band",
+   "layer": null,
+   "band": [
+    40,
+    47
+   ],
+   "strength": 1.0,
+   "positions": "all",
+   "band_vector": null
+  }
+ ],
+ "created": "2026-12-12 12:32:31",
+ "status": "done",
+ "finished": "2026-12-12 12:36:35"
+}

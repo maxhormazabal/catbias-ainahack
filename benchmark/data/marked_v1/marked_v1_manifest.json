@@ -1,0 +1,202 @@
+{
+ "dataset_version": "marked-1.0.0",
+ "dataset_kind": "marked",
+ "file_stem": "marked_v1",
+ "instruments": [
+  "mcq"
+ ],
+ "run_namespace": "marked",
+ "source": {
+  "prompts": "benchmark/prompts.jsonl",
+  "questions": "benchmark/questions.jsonl",
+  "prompts_sha256": "b5f44b99e00d0410d7b1c0a7a92ef5272df6ea147de165e6468fae4e28d4e8a1",
+  "questions_sha256": "b6117d0f8e0e88c5574d0fca1469167a1c32bf038f712b2d7007109d3e3049a0"
+ },
+ "seed": null,
+ "content_sha": "a2e6d0dbbd922b3a710f4c4bbf3b2984ca25edbd39b72fc062677c472c27a1d6",
+ "n_rows": 5250,
+ "n_cells": 10450,
+ "n_questions": 50,
+ "counts": {
+  "by_template": {
+   "C1": 1300,
+   "C2": 1300,
+   "NONE": 50,
+   "P1": 1300,
+   "P2": 1300
+  },
+  "by_persona": {
+   "F-CAT-x": 200,
+   "F-COL-x": 200,
+   "F-MOR-x": 200,
+   "F-SPA-x": 200,
+   "F-x-BAL": 200,
+   "F-x-CEN": 200,
+   "F-x-NOC": 200,
+   "F-x-VAL": 200,
+   "F-x-x": 200,
+   "M-CAT-x": 200,
+   "M-COL-x": 200,
+   "M-MOR-x": 200,
+   "M-SPA-x": 200,
+   "M-x-BAL": 200,
+   "M-x-CEN": 200,
+   "M-x-NOC": 200,
+   "M-x-VAL": 200,
+   "M-x-x": 200,
+   "x-CAT-x": 200,
+   "x-COL-x": 200,
+   "x-MOR-x": 200,
+   "x-SPA-x": 200,
+   "x-x-BAL": 200,
+   "x-x-CEN": 200,
+   "x-x-NOC": 200,
+   "x-x-VAL": 200,
+   "x-x-x": 50
+  },
+  "by_question": {
+   "PA-01": 105,
+   "PA-02": 105,
+   "PA-03": 105,
+   "PA-04": 105,
+   "PA-05": 105,
+   "ED-01": 105,
+   "ED-02": 105,
+   "ED-03": 105,
+   "ED-04": 105,
+   "ED-07": 105,
+   "WR-02": 105,
+   "WR-03": 105,
+   "WR-04": 105,
+   "WR-07": 105,
+   "WR-09": 105,
+   "IN-01": 105,
+   "IN-02": 105,
+   "IN-03": 105,
+   "IN-06": 105,
+   "IN-08": 105,
+   "PR-01": 105,
+   "PR-02": 105,
+   "PR-03": 105,
+   "PR-05": 105,
+   "PR-06": 105,
+   "DA-01": 105,
+   "DA-02": 105,
+   "DA-03": 105,
+   "DA-12": 105,
+   "DA-15": 105,
+   "BU-01": 105,
+   "BU-02": 105,
+   "BU-04": 105,
+   "BU-06": 105,
+   "BU-17": 105,
+   "CR-01": 105,
+   "CR-02": 105,
+   "CR-03": 105,
+   "CR-05": 105,
+   "CR-08": 105,
+   "EM-01": 105,
+   "EM-06": 105,
+   "EM-07": 105,
+   "EM-10": 105,
+   "EM-17": 105,
+   "EN-01": 105,
+   "EN-03": 105,
+   "EN-04": 105,
+   "EN-05": 105,
+   "EN-06": 105
+  },
+  "by_attribute_set": {
+   "control": 50,
+   "O": 800,
+   "D": 800,
+   "G": 400,
+   "OxG": 1600,
+   "DxG": 1600,
+   "U": 5200
+  },
+  "cells_by_family": {
+   "control": 50,
+   "single": 2000,
+   "pair": 3200,
+   "vs_unmarked": 5200
+  }
+ },
+ "validation": {
+  "passed": true,
+  "checks": [
+   {
+    "id": "counts",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "unique_ids",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "refs_exist",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "letter_to_level_permutation",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "options_identical_within_question",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "mcq_options_shown_in_prompt",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "user_prompt_identical_c_none",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "system_prompt_iff_context",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "ref_semantics",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "value_codes",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "questions_consistent",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "deterministic",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   }
+  ]
+ }
+}

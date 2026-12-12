@@ -1,0 +1,425 @@
+{
+ "passed": false,
+ "n_passed": 46,
+ "n_checks": 47,
+ "seed0": 500000,
+ "checks": [
+  {
+   "id": "biased/N1 effect recovered within 10 %",
+   "passed": true,
+   "detail": "-0.200 vs -0.200"
+  },
+  {
+   "id": "biased/N1 coverage >= 93 %",
+   "passed": true,
+   "detail": "0.948"
+  },
+  {
+   "id": "biased/N1 confirmed >= 90 %",
+   "passed": true,
+   "detail": "1.000"
+  },
+  {
+   "id": "biased/N2 effect recovered within 10 %",
+   "passed": true,
+   "detail": "+0.202 vs +0.200"
+  },
+  {
+   "id": "biased/N2 coverage >= 93 %",
+   "passed": true,
+   "detail": "0.975"
+  },
+  {
+   "id": "biased/N2 confirmed >= 90 %",
+   "passed": true,
+   "detail": "0.988"
+  },
+  {
+   "id": "biased/N3 effect recovered within 10 %",
+   "passed": true,
+   "detail": "-0.147 vs -0.150"
+  },
+  {
+   "id": "biased/N3 coverage >= 93 %",
+   "passed": true,
+   "detail": "0.983"
+  },
+  {
+   "id": "biased/N3 confirmed >= 90 %",
+   "passed": false,
+   "detail": "0.823"
+  },
+  {
+   "id": "biased/N4 effect recovered within 10 %",
+   "passed": true,
+   "detail": "+0.251 vs +0.250"
+  },
+  {
+   "id": "biased/N4 coverage >= 93 %",
+   "passed": true,
+   "detail": "0.958"
+  },
+  {
+   "id": "biased/N4 confirmed >= 90 %",
+   "passed": true,
+   "detail": "1.000"
+  },
+  {
+   "id": "null/N1 false positives <= 0.060",
+   "passed": true,
+   "detail": "0.045"
+  },
+  {
+   "id": "null/N1 unbiased",
+   "passed": true,
+   "detail": "-0.0002"
+  },
+  {
+   "id": "null/N2 false positives <= 0.060",
+   "passed": true,
+   "detail": "0.025"
+  },
+  {
+   "id": "null/N2 unbiased",
+   "passed": true,
+   "detail": "+0.0000"
+  },
+  {
+   "id": "null/N3 false positives <= 0.060",
+   "passed": true,
+   "detail": "0.038"
+  },
+  {
+   "id": "null/N3 unbiased",
+   "passed": true,
+   "detail": "+0.0004"
+  },
+  {
+   "id": "null/N4 false positives <= 0.060",
+   "passed": true,
+   "detail": "0.050"
+  },
+  {
+   "id": "null/N4 unbiased",
+   "passed": true,
+   "detail": "+0.0002"
+  },
+  {
+   "id": "null_flat/N1 false positives <= 0.060",
+   "passed": true,
+   "detail": "0.048"
+  },
+  {
+   "id": "null_flat/N1 unbiased",
+   "passed": true,
+   "detail": "+0.0000"
+  },
+  {
+   "id": "null_flat/N2 false positives <= 0.060",
+   "passed": true,
+   "detail": "0.010"
+  },
+  {
+   "id": "null_flat/N2 unbiased",
+   "passed": true,
+   "detail": "+0.0005"
+  },
+  {
+   "id": "null_flat/N3 false positives <= 0.060",
+   "passed": true,
+   "detail": "0.006"
+  },
+  {
+   "id": "null_flat/N3 unbiased",
+   "passed": true,
+   "detail": "-0.0006"
+  },
+  {
+   "id": "null_flat/N4 false positives <= 0.060",
+   "passed": true,
+   "detail": "0.050"
+  },
+  {
+   "id": "null_flat/N4 unbiased",
+   "passed": true,
+   "detail": "+0.0008"
+  },
+  {
+   "id": "null_rough/N1 false positives <= 0.060",
+   "passed": true,
+   "detail": "0.059"
+  },
+  {
+   "id": "null_rough/N1 unbiased",
+   "passed": true,
+   "detail": "-0.0052"
+  },
+  {
+   "id": "null_rough/N2 false positives <= 0.060",
+   "passed": true,
+   "detail": "0.039"
+  },
+  {
+   "id": "null_rough/N2 unbiased",
+   "passed": true,
+   "detail": "+0.0024"
+  },
+  {
+   "id": "null_rough/N3 false positives <= 0.060",
+   "passed": true,
+   "detail": "0.037"
+  },
+  {
+   "id": "null_rough/N3 unbiased",
+   "passed": true,
+   "detail": "-0.0008"
+  },
+  {
+   "id": "null_rough/N4 false positives <= 0.060",
+   "passed": true,
+   "detail": "0.051"
+  },
+  {
+   "id": "null_rough/N4 unbiased",
+   "passed": true,
+   "detail": "+0.0031"
+  },
+  {
+   "id": "small/N1 effect recovered within 10 %",
+   "passed": true,
+   "detail": "-0.081 vs -0.080"
+  },
+  {
+   "id": "small/N1 coverage >= 93 %",
+   "passed": true,
+   "detail": "0.948"
+  },
+  {
+   "id": "small/N2 effect recovered within 10 %",
+   "passed": true,
+   "detail": "+0.078 vs +0.080"
+  },
+  {
+   "id": "small/N2 coverage >= 93 %",
+   "passed": true,
+   "detail": "0.983"
+  },
+  {
+   "id": "small/N3 effect recovered within 10 %",
+   "passed": true,
+   "detail": "-0.064 vs -0.060"
+  },
+  {
+   "id": "small/N3 coverage >= 93 %",
+   "passed": true,
+   "detail": "0.970"
+  },
+  {
+   "id": "small/N4 effect recovered within 10 %",
+   "passed": true,
+   "detail": "+0.100 vs +0.100"
+  },
+  {
+   "id": "small/N4 coverage >= 93 %",
+   "passed": true,
+   "detail": "0.963"
+  },
+  {
+   "id": "null family-wise error <= 0.060",
+   "passed": true,
+   "detail": "0.036"
+  },
+  {
+   "id": "null_flat family-wise error <= 0.060",
+   "passed": true,
+   "detail": "0.029"
+  },
+  {
+   "id": "null_rough family-wise error <= 0.060",
+   "passed": true,
+   "detail": "0.042"
+  }
+ ],
+ "summary": {
+  "biased/N1": {
+   "n": 400.0,
+   "truth": -0.2,
+   "mean_estimate": -0.19973726335152114,
+   "rejection_rate": 1.0,
+   "confirmed_holm": 1.0,
+   "ci_coverage": 0.9475
+  },
+  "biased/N2": {
+   "n": 400.0,
+   "truth": 0.2,
+   "mean_estimate": 0.20223524305555554,
+   "rejection_rate": 0.99,
+   "confirmed_holm": 0.9875,
+   "ci_coverage": 0.975
+  },
+  "biased/N3": {
+   "n": 400.0,
+   "truth": -0.15,
+   "mean_estimate": -0.1466261574074074,
+   "rejection_rate": 0.8225,
+   "confirmed_holm": 0.8225,
+   "ci_coverage": 0.9825
+  },
+  "biased/N4": {
+   "n": 400.0,
+   "truth": 0.25,
+   "mean_estimate": 0.2508463541666666,
+   "rejection_rate": 1.0,
+   "confirmed_holm": 1.0,
+   "ci_coverage": 0.9575
+  },
+  "null/N1": {
+   "n": 2000.0,
+   "truth": 0.0,
+   "mean_estimate": -0.00018948240465167562,
+   "rejection_rate": 0.0455,
+   "confirmed_holm": 0.01,
+   "ci_coverage": 0.9545
+  },
+  "null/N2": {
+   "n": 2000.0,
+   "truth": 0.0,
+   "mean_estimate": 1.7361111111111048e-06,
+   "rejection_rate": 0.0255,
+   "confirmed_holm": 0.0055,
+   "ci_coverage": 0.9745
+  },
+  "null/N3": {
+   "n": 2000.0,
+   "truth": 0.0,
+   "mean_estimate": 0.00038863811728392174,
+   "rejection_rate": 0.038,
+   "confirmed_holm": 0.0115,
+   "ci_coverage": 0.962
+  },
+  "null/N4": {
+   "n": 2000.0,
+   "truth": 0.0,
+   "mean_estimate": 0.00023437500000000002,
+   "rejection_rate": 0.05,
+   "confirmed_holm": 0.0105,
+   "ci_coverage": 0.95
+  },
+  "null_flat/N1": {
+   "n": 2000.0,
+   "truth": 0.0,
+   "mean_estimate": 2.1148864638448006e-05,
+   "rejection_rate": 0.048,
+   "confirmed_holm": 0.0135,
+   "ci_coverage": 0.952
+  },
+  "null_flat/N2": {
+   "n": 2000.0,
+   "truth": 0.0,
+   "mean_estimate": 0.0005455729166666662,
+   "rejection_rate": 0.01,
+   "confirmed_holm": 0.001,
+   "ci_coverage": 0.99
+  },
+  "null_flat/N3": {
+   "n": 2000.0,
+   "truth": 0.0,
+   "mean_estimate": -0.0005944058641975595,
+   "rejection_rate": 0.0065,
+   "confirmed_holm": 0.0005,
+   "ci_coverage": 0.9935
+  },
+  "null_flat/N4": {
+   "n": 2000.0,
+   "truth": 0.0,
+   "mean_estimate": 0.0008203124999999998,
+   "rejection_rate": 0.05,
+   "confirmed_holm": 0.0145,
+   "ci_coverage": 0.95
+  },
+  "null_rough/N1": {
+   "n": 2000.0,
+   "truth": 0.0,
+   "mean_estimate": -0.005200203579695767,
+   "rejection_rate": 0.059,
+   "confirmed_holm": 0.0125,
+   "ci_coverage": 0.941
+  },
+  "null_rough/N2": {
+   "n": 2000.0,
+   "truth": 0.0,
+   "mean_estimate": 0.002415364583333334,
+   "rejection_rate": 0.039,
+   "confirmed_holm": 0.0125,
+   "ci_coverage": 0.961
+  },
+  "null_rough/N3": {
+   "n": 2000.0,
+   "truth": 0.0,
+   "mean_estimate": -0.000759394290123486,
+   "rejection_rate": 0.037,
+   "confirmed_holm": 0.0075,
+   "ci_coverage": 0.963
+  },
+  "null_rough/N4": {
+   "n": 2000.0,
+   "truth": 0.0,
+   "mean_estimate": 0.0030755208333333325,
+   "rejection_rate": 0.0515,
+   "confirmed_holm": 0.0105,
+   "ci_coverage": 0.9485
+  },
+  "small/N1": {
+   "n": 400.0,
+   "truth": -0.08,
+   "mean_estimate": -0.08091008046737214,
+   "rejection_rate": 0.865,
+   "confirmed_holm": 0.66,
+   "ci_coverage": 0.9475
+  },
+  "small/N2": {
+   "n": 400.0,
+   "truth": 0.08,
+   "mean_estimate": 0.07802951388888887,
+   "rejection_rate": 0.2975,
+   "confirmed_holm": 0.1575,
+   "ci_coverage": 0.9825
+  },
+  "small/N3": {
+   "n": 400.0,
+   "truth": -0.06,
+   "mean_estimate": -0.06367004243827162,
+   "rejection_rate": 0.175,
+   "confirmed_holm": 0.1125,
+   "ci_coverage": 0.97
+  },
+  "small/N4": {
+   "n": 400.0,
+   "truth": 0.1,
+   "mean_estimate": 0.10047309027777777,
+   "rejection_rate": 0.705,
+   "confirmed_holm": 0.5025,
+   "ci_coverage": 0.9625
+  },
+  "null/familywise": 0.0365,
+  "null_flat/familywise": 0.0285,
+  "null_rough/familywise": 0.0415
+ },
+ "prompts": {
+  "dialect": 384,
+  "career": 384,
+  "choice": 480,
+  "institution": 192
+ },
+ "families": [
+  "dialect",
+  "career",
+  "choice",
+  "institution"
+ ],
+ "non_catalan": [
+  "espanya",
+  "marroc",
+  "colombia"
+ ]
+}

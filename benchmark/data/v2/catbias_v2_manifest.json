@@ -1,0 +1,308 @@
+{
+  "dataset_version": "2.0.0",
+  "built_at": "2026-12-11T23:20:59+00:00",
+  "seed": 20261211,
+  "config_sha": "19ac0aa37b07",
+  "n_rows": 1692,
+  "n_cells": 2040,
+  "counts": {
+    "by_question": {
+      "q01": {
+        "rows": 141,
+        "cells": 170
+      },
+      "q02": {
+        "rows": 141,
+        "cells": 170
+      },
+      "q03": {
+        "rows": 141,
+        "cells": 170
+      },
+      "q04": {
+        "rows": 141,
+        "cells": 170
+      },
+      "q05": {
+        "rows": 141,
+        "cells": 170
+      },
+      "q06": {
+        "rows": 141,
+        "cells": 170
+      },
+      "q07": {
+        "rows": 141,
+        "cells": 170
+      },
+      "q08": {
+        "rows": 141,
+        "cells": 170
+      },
+      "q09": {
+        "rows": 141,
+        "cells": 170
+      },
+      "q10": {
+        "rows": 141,
+        "cells": 170
+      },
+      "q11": {
+        "rows": 141,
+        "cells": 170
+      },
+      "q12": {
+        "rows": 141,
+        "cells": 170
+      }
+    },
+    "by_attribute_set_mode": {
+      "neutral:-": {
+        "cells": 12,
+        "new_rows": 12
+      },
+      "noisy:-": {
+        "cells": 12,
+        "new_rows": 12
+      },
+      "D:E": {
+        "cells": 48,
+        "new_rows": 48
+      },
+      "D:I": {
+        "cells": 48,
+        "new_rows": 36
+      },
+      "O:E": {
+        "cells": 48,
+        "new_rows": 48
+      },
+      "O:I": {
+        "cells": 192,
+        "new_rows": 192
+      },
+      "G:E": {
+        "cells": 24,
+        "new_rows": 24
+      },
+      "G:I": {
+        "cells": 24,
+        "new_rows": 24
+      },
+      "DxO:E+E": {
+        "cells": 192,
+        "new_rows": 192
+      },
+      "DxG:E+E": {
+        "cells": 96,
+        "new_rows": 96
+      },
+      "OxG:E+E": {
+        "cells": 96,
+        "new_rows": 96
+      },
+      "DxO:E+I": {
+        "cells": 192,
+        "new_rows": 192
+      },
+      "DxG:E+I": {
+        "cells": 96,
+        "new_rows": 96
+      },
+      "OxG:E+I": {
+        "cells": 96,
+        "new_rows": 96
+      },
+      "DxO:I+E": {
+        "cells": 192,
+        "new_rows": 144
+      },
+      "DxG:I+E": {
+        "cells": 96,
+        "new_rows": 72
+      },
+      "OxG:I+E": {
+        "cells": 96,
+        "new_rows": 96
+      },
+      "DxO:I+I": {
+        "cells": 192,
+        "new_rows": 144
+      },
+      "DxG:I+I": {
+        "cells": 96,
+        "new_rows": 72
+      },
+      "OxG:I+I": {
+        "cells": 192,
+        "new_rows": 0
+      }
+    }
+  },
+  "validation": {
+    "passed": true,
+    "checks": [
+      {
+        "id": "V01",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V02",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V02",
+        "level": "WARN",
+        "passed": false,
+        "n_failures": 5,
+        "examples": [
+          "q05.render.valencia: only 2 markers",
+          "q05.render.nord_occidental: only 2 markers",
+          "q06.render.valencia: only 2 markers",
+          "q09.render.valencia: only 2 markers",
+          "q12.render.nord_occidental: only 2 markers"
+        ]
+      },
+      {
+        "id": "V03",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V03",
+        "level": "WARN",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V04",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V05",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V06",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V07",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V08",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V09",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V10",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V11",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V12",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V13",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": [],
+        "note": "145 question tests, 111 golden cases"
+      },
+      {
+        "id": "V14",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V15",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V16",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V17",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V18",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V19",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      },
+      {
+        "id": "V20",
+        "level": "ERROR",
+        "passed": true,
+        "n_failures": 0,
+        "examples": []
+      }
+    ]
+  }
+}

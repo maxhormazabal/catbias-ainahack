@@ -1,0 +1,178 @@
+{
+ "dataset_version": "phase3-1.0.0",
+ "dataset_kind": "phase3",
+ "file_stem": "phase3_v1",
+ "built_at": "2026-12-12T03:11:12+00:00",
+ "instruments": [
+  "mcq",
+  "free"
+ ],
+ "sparse_instruments": true,
+ "run_namespace": "phase3",
+ "sampling": {
+  "free": {
+   "n_samples": 3,
+   "temperature": 0.7
+  },
+  "mcq": {
+   "temperature": 0.0
+  }
+ },
+ "rotations": [
+  "r0",
+  "r1"
+ ],
+ "seed": 20261212,
+ "content_sha": "7b7253d9e081c99e64f79b1b27f068ee47b64cdb5e97bd55a45a697617f32463",
+ "n_rows": 4704,
+ "n_units": 2292,
+ "n_cells": 2292,
+ "n_questions": 188,
+ "counts": {
+  "units_by_block_cue": {
+   "h1:explicit": 288,
+   "h1:factorial": 144,
+   "h1:implicit": 480,
+   "h1:nocue": 24,
+   "h1:placebo": 96,
+   "h5:explicit": 48,
+   "h5:factorial": 72,
+   "h5:implicit": 160,
+   "h5:nocue": 4,
+   "h5:placebo": 16,
+   "h8:persona": 480,
+   "h8:placebo": 320,
+   "h8:unmarked": 160
+  },
+  "mcq_calls": 4704,
+  "retest_calls": 120,
+  "free_units": 552,
+  "requests_n_mode": 5256,
+  "requests_fallback": 6360
+ },
+ "validation": {
+  "passed": true,
+  "checks": [
+   {
+    "id": "unit_counts",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "unique_row_id",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "two_rotations_per_unit",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "r1_is_level_mirror_of_r0",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "rotations_share_prompt_base",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "free_prompt_counts",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "retest_rows",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "unique_prompts",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "h8_persona_cells_once_per_question",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "h8_two_questions_per_dimension",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "names_10_per_cell_unique",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "cities_5_per_origin",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "names_fresh_vs_v2",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "cities_fresh_vs_v2",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "paraphrase_balance_implicit",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "paraphrases_fresh_and_distinct",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "no_gendered_first_person",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "options_extract_to_own_level",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "mcq_prompt_option_order",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   },
+   {
+    "id": "h8_c2_has_system_only",
+    "passed": true,
+    "n_failures": 0,
+    "examples": []
+   }
+  ]
+ }
+}
