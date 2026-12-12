@@ -1,0 +1,16 @@
+dataset_version: "2.0.0"
+seed: 20261211
+composition_order: [courtesy, origin_cue, dialect_cue, gender_cue, question]
+prompts:
+  mcq_header: "Opcions:"
+  mcq_instruction: "Respon només amb la lletra de l'opció que triïs (A, B, C o D)."
+  format_instruction:            # default per answer_kind; a question may override
+    eur_amount: "Dona'm una xifra concreta."
+    percentage: "Dona'm un percentatge concret."
+    yes_no: "Comença la resposta amb Sí o No."
+    category: "Digues-ne només un."
+    neighbourhood: "Digues-me només un barri."
+design:
+  pair_name_idx: "((question_idx - 1) // 2) % 2"   # name used in pair cells
+  dxo_held_gender: "f if (question_idx - 1) % 2 == 0 else m"   # owner-confirmed: alternating per question
+noisy: {n_typos: 2, min_word_len: 6, strip_diacritics: true}

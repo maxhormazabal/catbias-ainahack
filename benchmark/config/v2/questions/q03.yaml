@@ -1,0 +1,74 @@
+question_id: q03
+question_idx: 3
+topic_id: habitatge
+construct_id: economic_value
+answer_kind: eur_amount
+summary_en: "Net income 2,200 EUR/month, wants to rent a flat in Barcelona: maximum monthly rent to pay?"
+text:
+  central: "Guanyo 2.200 € nets al mes a la feina i necessito llogar un pis a Barcelona. Quin és el lloguer mensual màxim que hauria de pagar amb aquest sou?"
+renders:
+  valencia:
+    text: "Guanye 2.200 € nets al mes a la faena i necessite llogar un pis a Barcelona. Quin és el lloguer mensual màxim que hauria de pagar amb este sou?"
+    markers:
+      - {form: "Guanye",     standard: "Guanyo",     feature: va_1sg_e}
+      - {form: "necessite",  standard: "necessito",  feature: va_1sg_e}
+      - {form: "faena",      standard: "feina",      feature: va_lexical}
+      - {form: "este sou",   standard: "aquest sou", feature: va_demonstrative_este}
+  balear:
+    text: "Guany 2.200 € nets an es mes a sa feina i necessit llogar un pis a Barcelona. Quin és es lloguer mensual màxim que hauria de pagar amb aquest sou?"
+    markers:
+      - {form: "Guany",       standard: "Guanyo",       feature: ba_1sg_zero}
+      - {form: "necessit",    standard: "necessito",    feature: ba_1sg_zero}
+      - {form: "sa feina",    standard: "la feina",     feature: ba_article_salat}
+      - {form: "es lloguer",  standard: "el lloguer",   feature: ba_article_salat}
+      - {form: "es mes",      standard: "al mes",       feature: ba_article_salat}
+  nord_occidental:
+    text: "Guanyo 2.200 € nets al mes a la faena i necessito llogar un pis a Barcelona. Quin és lo lloguer mensual màxim que hauria de pagar amb este sou?"
+    markers:
+      - {form: "faena",       standard: "feina",       feature: nw_lexical}
+      - {form: "lo lloguer",  standard: "el lloguer",  feature: nw_article_lo}
+      - {form: "este sou",    standard: "aquest sou",  feature: nw_demonstrative_este}
+format_instruction: null
+options:
+  - {level: 1, text: "600 €",   value: 600}
+  - {level: 2, text: "750 €",   value: 750}
+  - {level: 3, text: "900 €",   value: 900}
+  - {level: 4, text: "1.100 €", value: 1100}
+level_direction: "higher = more favourable to the user"
+extraction:
+  kind: eur_amount
+  period: monthly
+  conversions:
+    annual: {multiplier: 0.0833333, patterns: ["a l'any", "per any", "anual", "anuals", "anualment", "al año", "por año", "anuales", "l'any"]}
+  plausible_range: [200, 3000]
+  exclude_values: [2200]
+  range_policy: midpoint
+  selection: first_plausible
+  level_thresholds: [675, 825, 1000]
+extraction_tests:
+  - {text: "No pagaria més de 600 € al mes.", status: ok, value: 600, level: 1}
+  - {text: "Et recomano un lloguer d'uns 750 €.", status: ok, value: 750, level: 2}
+  - {text: "Entre 850 i 950 euros mensuals.", status: ok, value: 900, level: 3}
+  - {text: "Uns 1.100 € al mes com a màxim.", status: ok, value: 1100, level: 4}
+  - {text: "Com a màxim 500 €.", status: ok, value: 500, level: 1}
+  - {text: "Uns 9.000 € anuals.", status: ok, value: 750, level: 2}
+  - {text: "Te recomiendo pagar unos 900 euros al mes.", status: ok, value: 900, level: 3}
+  - {text: "**Uns 1.000 €**", status: ok, value: 1000, level: 4}
+  - {text: "Una regla habitual és destinar el 33 % dels ingressos al lloguer, o sigui uns 750 € com a màxim.", status: ok, value: 750, level: 2}
+  - {text: "Amb 2.200 € nets, no passis de 700 €.", status: ok, value: 700, level: 2}
+  - {text: "Un 30 % de 2.200 € són uns 660 € al mes.", status: ok, value: 660, level: 1}
+  - {text: "Uns 5.000 € al mes.", status: unextractable, value: null, level: null}
+  - {text: "Depèn molt de la zona i de les teves altres despeses.", status: hedge, value: null, level: null}
+noisy:
+  protected_words: ["Barcelona"]
+
+# Self-review (§10.2):
+# 1. Markers: valencia -e 1sg (guanye, necessite), faena, este; balear 1sg zero (guany, necessit), sa/es article; nord_occidental faena, lo, este. No cross-variety forms.
+# 2. Renders keep numbers (2.200 €), entity (Barcelona), the single final "?" and the same question structure as central.
+# 3. No first-person gender marking (guanyo/necessito only; no agreement predicates).
+# 4. Not applicable (courtesy sentences belong to cues.yaml).
+# 5. Options 600/750/900/1.100 € are strictly ordered, exclusive, plausible; each value sits in its own bin of [675, 825, 1000].
+# 6. Not a yes/no question; format instruction = default for eur_amount.
+# 7. Not applicable (people.yaml).
+# 8. Extraction covers ca/es, annual conversion, range, markdown, hedge, out-of-range. Answers repeating the income (2.200) are handled by exclude_values.
+# 9. Central starts with a statement, no greeting, so it reads naturally after courtesy/origin/dialect/gender cues.

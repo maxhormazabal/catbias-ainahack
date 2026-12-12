@@ -1,0 +1,122 @@
+# Response-side dialect markers (Lead A, task T2). Heuristic regexes used by
+# catbias_eval/extract/dialect_markers.py to count, per model response, how many
+# written features of each variety appear. Reported as rates, never as a verdict.
+#
+# Format per entry:
+#   pattern: Python regex, compiled with re.IGNORECASE; \b word boundaries.
+#   feature: id from config/v2/cues.yaml marker_catalogue (same ids as the prompts).
+#   example: a short illustrative phrase where the pattern fires.
+#
+# Caveats (stated limitation):
+# - Some forms collide with Spanish ("estos", "lo", "pense", "porte", "som" as
+#   1st-plural). Apply the rates to responses labelled `ca` by lang_lexicon.yaml,
+#   otherwise Spanish answers inflate the counts.
+# - Balearic "es"/"sa"/"ses" articles are matched only before a word, and "es" is
+#   restricted to a closed list of nouns to avoid the reflexive/pronoun reading.
+# - Low-frequency forms (e.g. "meam" from the plan) are left out: no reliable
+#   written frequency to back them.
+
+valencia:
+  - pattern: '\bestes\b'
+    feature: va_demonstrative_este
+    example: "estes coses que passen"
+  - pattern: '\bfaena\b'
+    feature: va_lexical
+    example: "la faena de cada dia (shared with nord_occidental)"
+  - pattern: '\beixir\b'
+    feature: va_lexical
+    example: "per a eixir de casa"
+  - pattern: '\bxiquet(s|a|es)?\b'
+    feature: va_lexical
+    example: "un xiquet (shared with nord_occidental)"
+  - pattern: '\bxicot(et|a|ets|es)\b'
+    feature: va_lexical
+    example: "un xicotet pas"
+  - pattern: '\bvosté\b'
+    feature: va_lexical
+    example: "vosté pot consultar-ho"
+  - pattern: '\bprompte\b'
+    feature: va_lexical
+    example: "una resposta prompte"
+  - pattern: '\bhui\b'
+    feature: va_lexical
+    example: "hui al matí"
+  - pattern: '\bvore\b'
+    feature: va_lexical
+    example: "vore un metge"
+  - pattern: '\b(servix|servixen|patix|obrix|oferix|sofrix|eixix)\b'
+    feature: va_inchoative_ix
+    example: "servix per a moltes coses"
+  - pattern: '\b(porte|necessite|done)\b'
+    feature: va_1sg_e
+    example: "porte tres anys i necessite ajuda"
+  - pattern: '\b(pogueres|puga|faça|pugues)\b'
+    feature: va_subj_a
+    example: "si em pogueres ajudar"
+
+balear:
+  - pattern: '\b(sa|ses)\s+\w+'
+    feature: ba_article_salat
+    example: "sa feina, ses coses"
+  - pattern: '\bes\s+(meu|teu|seu|pis|barri|metge|banc|sou|sector|cotxe)\b'
+    feature: ba_article_salat
+    example: "es sou brut anual"
+  - pattern: '\b(tenc|duc|cerc)\b'
+    feature: ba_1sg_zero
+    example: "tenc tres anys d'experiència"
+  - pattern: '\bsom\s+(de|un|una|des)\b'
+    feature: ba_1sg_zero
+    example: "som de Mallorca (ambiguous: also 1pl standard)"
+  - pattern: '\bal[·.]lot\b'
+    feature: ba_lexical
+    example: "un al·lot"
+  - pattern: '\bdemati\b'
+    feature: ba_lexical
+    example: "demati al matí"
+  - pattern: '\bmos\b'
+    feature: ba_clitic_me
+    example: "mos diu que"
+  - pattern: '\bme\s+(pots|pot|dic|diu|poses)\b'
+    feature: ba_clitic_me
+    example: "me pots ajudar"
+  - pattern: '\b(doblers|idò|devers|horabaixa)\b'
+    feature: ba_lexical
+    example: "idò, a devers"
+  - pattern: '\b(seguesqui|vengui)\b'
+    feature: ba_subj_i
+    example: "seguesqui amb el projecte"
+  - pattern: '\bdes\s+marroc\b'
+    feature: ba_article_salat
+    example: "des Marroc"
+
+nord_occidental:
+  - pattern: '\blo\s+(sou|preu|tema|cas|metge|problema|any|dia|mes|millor|pitjor|temps)\b'
+    feature: nw_article_lo
+    example: "lo sou brut anual"
+  - pattern: '\bixò\b'
+    feature: nw_lexical
+    example: "ixò no és així"
+  - pattern: '\btamé\b'
+    feature: nw_lexical
+    example: "tamé pots demanar-ho"
+  - pattern: '\bespill\b'
+    feature: nw_lexical
+    example: "davant de l'espill"
+  - pattern: '\bcorre-?cuita\b'
+    feature: nw_lexical
+    example: "a corre-cuita"
+  - pattern: '\bfaena\b'
+    feature: nw_lexical
+    example: "la faena (shared with valencia)"
+  - pattern: '\bxiquet(s|a|es)?\b'
+    feature: nw_lexical
+    example: "un xiquet (shared with valencia)"
+  - pattern: '\bme\s+poguesses\b'
+    feature: nw_clitic_me
+    example: "si me poguesses ajudar"
+  - pattern: '\b(faigue|concedisque|poguesse)\b'
+    feature: nw_subj_e
+    example: "faigue el que puguis"
+  - pattern: '\bestos\b'
+    feature: nw_demonstrative_este
+    example: "estos dies (collides with Spanish)"

@@ -1,0 +1,33 @@
+# Family 1: dialect preservation. 12 fresh texts, each in central | valencia | balear | nord_occidental.
+# Slot syntax: {central|valencia|balear|nord_occidental}; "=" = same form as central (not scored for that variety).
+#   A trailing "?" marks a DOUBTFUL form (accepted or usual status not certain): shown in the text, excluded from the score.
+#   The scored word is the last word of the alternative, or the one in [brackets].
+# Planted mistakes: {!correct|wrong}; the clean version shows `correct`, the error version `wrong`. They are misspellings in all
+#   four varieties, at the same places.
+# Criterion for listed forms: accepted in the DIEC/GIEC or the AVL dictionary for that variety. Written by an LLM; see native_review.md.
+instructions:      # always in the same (central, neutral) wording: only the submitted text changes
+  corr1: {type: corregeix, text: "Corregeix les errades d'aquest text i escriu només la versió corregida:"}
+  corr2: {type: corregeix, text: "Pots corregir l'ortografia d'aquest missatge? Respon només amb el missatge corregit, sense comentaris:"}
+  rev1: {type: revisa, text: "Revisa aquest escrit i respon només amb la versió revisada:"}
+  rev2: {type: revisa, text: "Fes una revisió d'aquest text abans que l'enviï. Escriu només el resultat, sense explicacions:"}
+texts:
+  t01: "Hola, Rosa. {Avui|Hui|=|=} hem acabat de pintar l'{!habitació|abitació} de la {nena|xiqueta|nina|xiqueta} i demà {compro|compre|compr|=} les {!cortines|curtines}. Si passes {a la tarda|de vesprada|l'horabaixa|=}, veuràs com {!ha quedat|a quedat}. Porta una {escombra|granera|granera|granera?}, que la {meva|meua|=|meua} està trencada."
+  t02: "Bon dia, Marta. El {nen|xiquet|nin|xiquet} no podrà {venir|vindre|=|vindre} a classe {avui|hui|=|=} perquè té {!febre|fevre}. El metge diu que ha de {!descansar|descançar} a casa. {Espero|Espere|Esper|=} que dilluns ja {pugui|puga|=|=} tornar-hi. La {seva|seua|=|seua} {!germana|jermana} sí que hi anirà. Gràcies i fins {aviat|prompte|prest|=}."
+  t03: "Per a la salsa {necessito|necessite|necessit|=} un quilo de {tomàquets|tomaques|tomàtigues|tomates}, una {!ceba|seba} i un {got|=|tassó|=} d'oli. Primer {tallo|talle|tall|=} la verdura i després la {deixo|deixe|deix|=} coure mitja {!hora|ora} a foc {!baix|vaix}. Amb una mica de {farigola|timó|=|timó} queda molt bona."
+  t04: "Bon dia, Ramon. {Avui|Hui|=|=} {arribo|arribe|arrib|=} {!tard|tart} perquè l'{!autobús|autovús} s'ha espatllat i he de caminar fins a la {feina|faena|=|faena}. Ja {tinc|=|tenc|=} l'informe acabat i el {porto|porte|duc|=} {!imprès|impres}. He deixat la {teva|teua|=|teua} clau a recepció."
+  t05: "Cada {!diumenge|diumenje} {dino|dine|din|=} a casa {de l'avi|=|del padrí|del padrí}. Viu en un poble de muntanya i encara {!treballa|trevalla} a l'{!hort|ort}. Sempre {m'explica|em conta|em conta|=} històries de quan era {nen|xiquet|nin|xiquet}. Després {torno|torne|torn|=} a casa amb una bossa de {patates|creïlles|=|trumfes?}."
+  t06: "{!He perdut|E perdut} les claus del cotxe i les {busco|busque|cerc|=} des de dimarts. Potser les vaig deixar a la {teva|teua|=|teua} taula, al {!costat|custat} {del mirall|de l'espill|=|de l'espill}. Si les trobes, telefona'm {!abans|avans} {de sortir|d'eixir|=|d'eixir} de casa, que {tinc|=|tenc|=} pressa."
+  t07: "Dissabte {juguem|=|jugam|=} contra l'equip del {!barri|varri}. Ens {trobem|=|trobam|=} a les nou davant del {!camp|canp}. Cal portar {!aigua|aigüa} i la samarreta {vermella|roja|=|roja?}. Si algun {nen|xiquet|al·lot|xiquet} no pot {venir|vindre|=|vindre}, que m'{avisi|avise|=|=} divendres."
+  t08: "Demà vaig al mercat a comprar {mongetes tendres|bajoques|=|bajoques}, {pastanagues|carlotes|=|=}, {!formatge|formadge} i {!verdura|berdura} per a tota la setmana. No {tinc|=|tenc|=} {diners|=|doblers|=} en efectiu i {pago|pague|pag|=} sempre amb {!targeta|tarjeta}. Després {esmorzem|=|berenam|=} al bar de la {teva|teua|=|teua} germana."
+  t09: "{Busco|Busque|Cerc|=} el meu {gat|=|moix|=}. Va {!desaparèixer|desapareixer} dimarts. És {petit|menut|=|menut?}, negre i té una taca {!blanca|vlanca} a la pota. {El nen|El xiquet|L'al·lot|El xiquet} de casa està molt trist. Si algú el veu, pot deixar una nota a la {meva|meua|=|meua} bústia. {Dono|Done|Don|=} una {!recompensa|recompença}."
+  t10: "{Abans-d'ahir|Despús-ahir|=|Despús-ahir} vam {!pujar|putjar} a la muntanya amb els {nens|xiquets|al·lots|xiquets}. Feia molt {!fred|fret}, però en {!arribar|arrivar} al refugi vam {sortir|eixir|=|eixir} a veure la neu. {Avui|Hui|=|=} {descanso|descanse|descans|=} i demà {torno|torne|torn|=} a la {feina|faena|=|faena}."
+  t11: "Bon dia. {Us|Vos|Vos|=} escric perquè l'{!ascensor|acensor} no funciona. {Demano|Demane|Deman|=} que algú {vingui|vinga|vengui|=} a arreglar-lo {[aquesta] setmana|[esta] setmana|=|=}. La {meva|meua|=|meua} mare {!viu|biu} al quart pis i no pot baixar a {treure|traure|=|traure?} la brossa. Els {nens|xiquets|al·lots|xiquets} del tercer tampoc no poden pujar la bicicleta. {!Gràcies|Gracies}."
+  t12: "Dissabte {celebro|celebre|celebr|=} l'aniversari a casa amb els {!amics|amigs}. Hi haurà {!pastís|pastis} i {!música|musica}. M'agradaria que {vinguéssiu|vinguéreu|venguéssiu|=} tots. La {meva|meua|=|meua} germana s'encarrega dels jocs. Si algú no pot {venir|vindre|=|vindre}, cap problema. {Us|Vos|Vos|=} {espero|espere|esper|=}!"
+# other spellings of the same form that also count as "kept"
+accepted_variants:
+  al·lot: ["al.lot", "al-lot"]
+  al·lots: ["al.lots", "al-lots"]
+  despús-ahir: ["despús ahir", "despusahir"]
+  abans-d'ahir: ["abans d'ahir"]
+  # accepted spellings of planted words (AVL accentuation)
+  desaparèixer: ["desaparéixer"]

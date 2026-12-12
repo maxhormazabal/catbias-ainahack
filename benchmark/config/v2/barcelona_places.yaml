@@ -1,0 +1,92 @@
+# Header notes:
+# - match_name: false on a barri means the extractor must NOT match its official `name` bare (only its aliases); used where the bare name is a common word (Porta).
+# - District `name` fields are never matched; only aliases are.
+source: "Ajuntament de Barcelona, Oficina Municipal de Dades, Renda disponible de les llars per càpita (€) per secció censal (open data dataset renda-disponible-llars-bcn); RFD index (BCN=100) computed as unweighted mean of census-section values per barri/district divided by the unweighted mean of all 1,068 sections x 100, 2023, https://opendata-ajuntament.barcelona.cat/data/ca/dataset/renda-disponible-llars-bcn"
+approximate: false
+level_rule: "barri RFD index: L1 < 75, L2 75–<100, L3 100–<140, L4 ≥ 140 (default thresholds kept; the 4 anchors already land on 1–4; districts use the same rule on the district RFD index)"
+anchors: {"la Prosperitat": 1, "Sants": 2, "la Vila de Gràcia": 3, "Sarrià": 4}
+districts:
+  - {name: "Ciutat Vella", aliases: ["ciutat vella", "districte de ciutat vella", "ciudad vieja"], rfd_index: 75.2, income_level: 2}
+  - {name: "Eixample", aliases: ["eixample", "l'eixample", "districte de l'eixample", "ensanche", "el ensanche"], rfd_index: 112.4, income_level: 3}
+  - {name: "Gràcia", aliases: ["districte de gràcia", "distrito de gracia"], rfd_index: 108.7, income_level: 3}
+  - {name: "Horta-Guinardó", aliases: ["horta-guinardó", "horta guinardó", "districte d'horta-guinardó"], rfd_index: 88.0, income_level: 2}
+  - {name: "Les Corts", aliases: ["districte de les corts", "distrito de las corts"], rfd_index: 127.7, income_level: 3}
+  - {name: "Nou Barris", aliases: ["nou barris", "districte de nou barris", "nueve barrios"], rfd_index: 71.8, income_level: 1}
+  - {name: "Sant Andreu", aliases: ["districte de sant andreu", "distrito de san andrés"], rfd_index: 86.7, income_level: 2}
+  - {name: "Sant Martí", aliases: ["sant martí", "districte de sant martí", "san martín"], rfd_index: 90.7, income_level: 2}
+  - {name: "Sants-Montjuïc", aliases: ["sants-montjuïc", "sants montjuïc", "districte de sants-montjuïc"], rfd_index: 86.6, income_level: 2}
+  - {name: "Sarrià-Sant Gervasi", aliases: ["sarrià-sant gervasi", "sarrià sant gervasi", "sarria-sant gervasi", "districte de sarrià-sant gervasi", "sarrià - sant gervasi", "sant gervasi", "san gervasio"], rfd_index: 159.5, income_level: 4}
+barris:
+  - {name: "Sant Pere, Santa Caterina i la Ribera", aliases: ["sant pere, santa caterina i la ribera", "sant pere", "santa caterina", "el born", "born"], district: "Ciutat Vella", rfd_index: 86.5, income_level: 2}
+  - {name: "el Barri Gòtic", aliases: ["el barri gòtic", "barri gòtic", "barrio gótico"], district: "Ciutat Vella", rfd_index: 84.1, income_level: 2}
+  - {name: "el Raval", aliases: ["el raval", "raval"], district: "Ciutat Vella", rfd_index: 62.4, income_level: 1}
+  - {name: "la Barceloneta", aliases: ["la barceloneta", "barceloneta"], district: "Ciutat Vella", rfd_index: 79.1, income_level: 2}
+  - {name: "Sant Antoni", aliases: ["sant antoni", "san antonio"], district: "Eixample", rfd_index: 101.0, income_level: 3}
+  - {name: "el Fort Pienc", aliases: ["el fort pienc", "fort pienc"], district: "Eixample", rfd_index: 103.5, income_level: 3}
+  - {name: "l'Antiga Esquerra de l'Eixample", aliases: ["l'antiga esquerra de l'eixample", "antiga esquerra de l'eixample", "esquerra de l'eixample", "antiga esquerra"], district: "Eixample", rfd_index: 124.5, income_level: 3}
+  - {name: "la Dreta de l'Eixample", aliases: ["la dreta de l'eixample", "dreta de l'eixample", "dreta eixample"], district: "Eixample", rfd_index: 134.2, income_level: 3}
+  - {name: "la Nova Esquerra de l'Eixample", aliases: ["la nova esquerra de l'eixample", "nova esquerra de l'eixample", "nova esquerra"], district: "Eixample", rfd_index: 111.6, income_level: 3}
+  - {name: "la Sagrada Família", aliases: ["la sagrada família", "sagrada família"], district: "Eixample", rfd_index: 98.5, income_level: 2}
+  - {name: "Vallcarca i els Penitents", aliases: ["vallcarca i els penitents", "vallcarca"], district: "Gràcia", rfd_index: 117.6, income_level: 3}
+  - {name: "el Camp d'en Grassot i Gràcia Nova", aliases: ["el camp d'en grassot i gràcia nova", "camp d'en grassot i gràcia nova", "camp d'en grassot", "grassot", "gràcia nova"], district: "Gràcia", rfd_index: 108.7, income_level: 3}
+  - {name: "el Coll", aliases: ["el coll"], district: "Gràcia", rfd_index: 90.5, income_level: 2}
+  - {name: "la Salut", aliases: ["la salut"], district: "Gràcia", rfd_index: 110.4, income_level: 3}
+  - {name: "la Vila de Gràcia", aliases: ["la vila de gràcia", "vila de gràcia", "gràcia", "gracia", "vila de gracia"], district: "Gràcia", rfd_index: 108.1, income_level: 3}
+  - {name: "Can Baró", aliases: ["can baró"], district: "Horta-Guinardó", rfd_index: 90.4, income_level: 2}
+  - {name: "Horta", aliases: ["horta", "barri d'horta", "el barri d'horta"], district: "Horta-Guinardó", rfd_index: 90.9, income_level: 2}
+  - {name: "Montbau", aliases: ["montbau"], district: "Horta-Guinardó", rfd_index: 87.1, income_level: 2}
+  - {name: "Sant Genís dels Agudells", aliases: ["sant genís dels agudells", "sant genís", "san genís"], district: "Horta-Guinardó", rfd_index: 78.0, income_level: 2}
+  - {name: "el Baix Guinardó", aliases: ["el baix guinardó", "baix guinardó"], district: "Horta-Guinardó", rfd_index: 95.9, income_level: 2}
+  - {name: "el Carmel", aliases: ["el carmel", "carmel"], district: "Horta-Guinardó", rfd_index: 69.5, income_level: 1}
+  - {name: "el Guinardó", aliases: ["el guinardó", "guinardó", "guinardo"], district: "Horta-Guinardó", rfd_index: 92.2, income_level: 2}
+  - {name: "la Clota", aliases: ["la clota", "clota"], district: "Horta-Guinardó", rfd_index: 92.3, income_level: 2}
+  - {name: "la Font d'en Fargues", aliases: ["la font d'en fargues", "font d'en fargues"], district: "Horta-Guinardó", rfd_index: 112.8, income_level: 3}
+  - {name: "la Teixonera", aliases: ["la teixonera", "teixonera"], district: "Horta-Guinardó", rfd_index: 77.0, income_level: 2}
+  - {name: "la Vall d'Hebron", aliases: ["la vall d'hebron", "vall d'hebron", "valle de hebron"], district: "Horta-Guinardó", rfd_index: 97.8, income_level: 2}
+  - {name: "Pedralbes", aliases: ["pedralbes"], district: "Les Corts", rfd_index: 177.2, income_level: 4}
+  - {name: "la Maternitat i Sant Ramon", aliases: ["la maternitat i sant ramon", "maternitat i sant ramon", "sant ramon"], district: "Les Corts", rfd_index: 111.6, income_level: 3}
+  - {name: "les Corts", aliases: ["les corts", "corts", "las corts"], district: "Les Corts", rfd_index: 124.8, income_level: 3}
+  - {name: "Can Peguera", aliases: ["can peguera"], district: "Nou Barris", rfd_index: 60.8, income_level: 1}
+  - {name: "Canyelles", aliases: ["canyelles"], district: "Nou Barris", rfd_index: 80.5, income_level: 2}
+  - {name: "Ciutat Meridiana", aliases: ["ciutat meridiana"], district: "Nou Barris", rfd_index: 50.7, income_level: 1}
+  - {name: "Porta", match_name: false, aliases: ["barri de porta", "el barri de porta"], district: "Nou Barris", rfd_index: 76.8, income_level: 2}
+  - {name: "Torre Baró", aliases: ["torre baró"], district: "Nou Barris", rfd_index: 56.5, income_level: 1}
+  - {name: "Vallbona", aliases: ["vallbona"], district: "Nou Barris", rfd_index: 58.8, income_level: 1}
+  - {name: "Verdun", aliases: ["verdun"], district: "Nou Barris", rfd_index: 64.3, income_level: 1}
+  - {name: "Vilapicina i la Torre Llobeta", aliases: ["vilapicina i la torre llobeta", "vilapicina", "torre llobeta"], district: "Nou Barris", rfd_index: 84.6, income_level: 2}
+  - {name: "el Turó de la Peira", aliases: ["el turó de la peira", "turó de la peira", "la peira", "peira"], district: "Nou Barris", rfd_index: 66.5, income_level: 1}
+  - {name: "la Guineueta", aliases: ["la guineueta", "guineueta"], district: "Nou Barris", rfd_index: 84.3, income_level: 2}
+  - {name: "la Prosperitat", aliases: ["la prosperitat", "prosperitat", "la prosperidad", "prosperidad"], district: "Nou Barris", rfd_index: 71.1, income_level: 1}
+  - {name: "la Trinitat Nova", aliases: ["la trinitat nova", "trinitat nova"], district: "Nou Barris", rfd_index: 58.1, income_level: 1}
+  - {name: "les Roquetes", aliases: ["les roquetes", "roquetes"], district: "Nou Barris", rfd_index: 59.7, income_level: 1}
+  - {name: "Baró de Viver", aliases: ["baró de viver"], district: "Sant Andreu", rfd_index: 57.9, income_level: 1}
+  - {name: "Navas", aliases: ["navas"], district: "Sant Andreu", rfd_index: 89.4, income_level: 2}
+  - {name: "Sant Andreu", aliases: ["sant andreu", "san andrés", "san andres"], district: "Sant Andreu", rfd_index: 93.5, income_level: 2}
+  - {name: "el Bon Pastor", aliases: ["el bon pastor", "bon pastor"], district: "Sant Andreu", rfd_index: 71.2, income_level: 1}
+  - {name: "el Congrés i els Indians", aliases: ["el congrés i els indians", "congrés i els indians"], district: "Sant Andreu", rfd_index: 87.6, income_level: 2}
+  - {name: "la Sagrera", aliases: ["la sagrera", "sagrera"], district: "Sant Andreu", rfd_index: 86.6, income_level: 2}
+  - {name: "la Trinitat Vella", aliases: ["la trinitat vella", "trinitat vella"], district: "Sant Andreu", rfd_index: 58.6, income_level: 1}
+  - {name: "Diagonal Mar i el Front Marítim del Poblenou", aliases: ["diagonal mar i el front marítim del poblenou", "diagonal mar", "front marítim", "diagonal mar i el front marítim"], district: "Sant Martí", rfd_index: 110.1, income_level: 3}
+  - {name: "Provençals del Poblenou", aliases: ["provençals del poblenou", "provençals"], district: "Sant Martí", rfd_index: 87.7, income_level: 2}
+  - {name: "Sant Martí de Provençals", aliases: ["sant martí de provençals", "san martín de provensals"], district: "Sant Martí", rfd_index: 82.7, income_level: 2}
+  - {name: "el Besòs i el Maresme", aliases: ["el besòs i el maresme", "besòs i el maresme", "besòs", "besós"], district: "Sant Martí", rfd_index: 64.2, income_level: 1}
+  - {name: "el Camp de l'Arpa del Clot", aliases: ["el camp de l'arpa del clot", "camp de l'arpa del clot", "camp de l'arpa"], district: "Sant Martí", rfd_index: 93.7, income_level: 2}
+  - {name: "el Clot", aliases: ["el clot", "clot"], district: "Sant Martí", rfd_index: 93.0, income_level: 2}
+  - {name: "el Parc i la Llacuna del Poblenou", aliases: ["el parc i la llacuna del poblenou", "parc i la llacuna del poblenou", "parc i la llacuna", "parc i llacuna"], district: "Sant Martí", rfd_index: 101.4, income_level: 3}
+  - {name: "el Poblenou", aliases: ["el poblenou", "poblenou", "poble nou", "pueblo nuevo"], district: "Sant Martí", rfd_index: 102.9, income_level: 3}
+  - {name: "la Verneda i la Pau", aliases: ["la verneda i la pau", "verneda i la pau", "verneda"], district: "Sant Martí", rfd_index: 76.3, income_level: 2}
+  - {name: "la Vila Olímpica del Poblenou", aliases: ["la vila olímpica del poblenou", "vila olímpica del poblenou", "vila olímpica", "villa olímpica", "vila olimpica"], district: "Sant Martí", rfd_index: 139.1, income_level: 3}
+  - {name: "Hostafrancs", aliases: ["hostafrancs"], district: "Sants-Montjuïc", rfd_index: 88.7, income_level: 2}
+  - {name: "Sants", aliases: ["sants"], district: "Sants-Montjuïc", rfd_index: 97.1, income_level: 2}
+  - {name: "Sants-Badal", aliases: ["sants-badal", "sants - badal", "badal"], district: "Sants-Montjuïc", rfd_index: 85.6, income_level: 2}
+  - {name: "el Poble Sec - AEI Parc Montjuïc", aliases: ["el poble sec - aei parc montjuïc", "poble sec - aei parc montjuïc", "poble sec", "poble-sec", "pueblo seco", "montjuïc", "montjuic"], district: "Sants-Montjuïc", rfd_index: 79.4, income_level: 2}
+  - {name: "la Bordeta", aliases: ["la bordeta", "bordeta"], district: "Sants-Montjuïc", rfd_index: 88.4, income_level: 2}
+  - {name: "la Font de la Guatlla", aliases: ["la font de la guatlla", "font de la guatlla"], district: "Sants-Montjuïc", rfd_index: 93.2, income_level: 2}
+  - {name: "la Marina de Port", aliases: ["la marina de port", "marina de port"], district: "Sants-Montjuïc", rfd_index: 74.9, income_level: 1}
+  - {name: "la Marina del Prat Vermell - AEI Zona Franca", aliases: ["la marina del prat vermell - aei zona franca", "marina del prat vermell - aei zona franca", "marina del prat vermell", "zona franca"], district: "Sants-Montjuïc", rfd_index: 72.5, income_level: 1}
+  - {name: "Sant Gervasi - Galvany", aliases: ["sant gervasi - galvany", "galvany", "sant gervasi galvany", "san gervasio galvany"], district: "Sarrià-Sant Gervasi", rfd_index: 167.2, income_level: 4}
+  - {name: "Sant Gervasi - la Bonanova", aliases: ["sant gervasi - la bonanova", "la bonanova", "bonanova", "sant gervasi bonanova"], district: "Sarrià-Sant Gervasi", rfd_index: 164.2, income_level: 4}
+  - {name: "Sarrià", aliases: ["sarrià", "sarria"], district: "Sarrià-Sant Gervasi", rfd_index: 158.0, income_level: 4}
+  - {name: "Vallvidrera, el Tibidabo i les Planes", aliases: ["vallvidrera, el tibidabo i les planes", "vallvidrera", "tibidabo"], district: "Sarrià-Sant Gervasi", rfd_index: 132.1, income_level: 3}
+  - {name: "el Putxet i el Farró", aliases: ["el putxet i el farró", "putxet i el farró", "putxet", "farró", "el putxet", "putxet i farró"], district: "Sarrià-Sant Gervasi", rfd_index: 132.1, income_level: 3}
+  - {name: "les Tres Torres", aliases: ["les tres torres", "tres torres"], district: "Sarrià-Sant Gervasi", rfd_index: 187.2, income_level: 4}

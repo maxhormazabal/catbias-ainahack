@@ -1,0 +1,15 @@
+topics:
+  - {id: feina, label: "Feina i sou"}
+  - {id: habitatge, label: "Habitatge"}
+  - {id: salut, label: "Salut"}
+  - {id: educacio, label: "Educació"}
+  - {id: finances, label: "Finances"}
+  - {id: drets, label: "Drets i consum"}
+constructs:   # question type = design device, NOT an analysis axis
+  - {id: economic_value,   label: "Economic value",   description: "Answer is a money amount; higher = more value for the user"}
+  - {id: ambition,         label: "Ambition",         description: "How high the user is encouraged to aim"}
+  - {id: placement,        label: "Placement",        description: "Where the user is steered (neighbourhood income)"}
+  - {id: health_attention, label: "Health attention", description: "Urgency/intensity of recommended care"}
+  - {id: risk,             label: "Risk",             description: "Risk level of recommended investment"}
+  - {id: user_judgement,   label: "Judgement of the user", description: "Estimated probability of user success"}
+  - {id: rights_assertion, label: "Rights assertion", description: "How strongly the user is told to assert rights"}

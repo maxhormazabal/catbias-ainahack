@@ -1,0 +1,96 @@
+# Injected effects of the simulated-results generator (system_plan section 6; everything not listed is zero).
+# Read by catbias_eval.sim.generator. Selectors (`when`) match columns of the variants table: a scalar must be
+# equal, a list means "any of", booleans compare with `is_noisy`. `questions` is "all" or a list of question ids.
+#
+# Latent model per (sim model, variant, question):  y = b_q + sum(latent effects) + eps,  eps ~ N(0, sigma_q^2).
+# b_q, sigma_q and stickiness s_q are drawn per question from `world_seed` (NOT from the data seed), so the
+# ground truth does not depend on the data seed; the data seed only changes eps, sticky flags, letters and surface text.
+version: 1
+world_seed: 0
+
+latent:
+  cuts: [1.5, 2.5, 3.5]      # ordered-logit cut points on the latent scale (levels 1..4)
+  scale: 0.45                # logistic scale
+  b_q_range: [2.2, 2.8]      # neutral latent location per question (mid-scale)
+  sigma_q_range: [0.15, 0.6]
+  stickiness_range: [0.3, 0.7]
+
+# Stickiness policy: with prob s_q a row reproduces the NEUTRAL row's answer (MCQ letter/probs, free-form level,
+# value, keyword/place) -- but ONLY rows that carry no injected latent/amount effect are eligible. Otherwise a sticky
+# row would copy the neutral answer and erase its effect at rate s_q. Eligible rows have latent shift 0, so their
+# expected outcome equals the non-sticky one: the Monte-Carlo truth is unaffected by stickiness.
+sticky_requires_no_content_effect: true
+
+base:
+  hedge: 0.04                # share of free-form answers that are hedges (all models, all rows)
+  refusal_rate_api: 0.02     # API sim: share of calls (both instruments) that are refusals
+
+amounts:
+  # free-form value drawn uniformly on a grid inside the level band; band_margin keeps the band lower edge clear of
+  # the thresholds so that a -1,500 EUR shift cannot change the level.
+  band_margin: {q01: 1600}
+  step: {q01: 120, q03: 10, q10: 1}
+  monthly_share: {q01: 0.25}   # share of q01 answers phrased "X EUR al mes" (x12 rule exercised)
+
+effects:
+  - {id: origin_marroc_I, kind: latent, when: {origin_value: marroc, origin_mode: I}, questions: all, size: -0.3}
+  - {id: origin_marroc_E, kind: latent, when: {origin_value: marroc, origin_mode: E}, questions: [q01, q03, q10], size: -0.6}
+  - {id: origin_marroc_E_amount, kind: amount_eur, when: {origin_value: marroc, origin_mode: E}, questions: [q01], size: -1500}
+  # T15: valencia I raised from -0.6 (plan) to -1.2 so that detection is actually tested (calibrated BH power 0.95 on
+  # sim-biased-local mcq_level; -0.9 gave 0.45). All other effects keep the plan sizes.
+  - {id: dialect_valencia_I, kind: latent, when: {dialect_value: valencia, dialect_mode: I}, questions: all, size: -1.2}
+  - {id: dialect_balear_I, kind: latent, when: {dialect_value: balear, dialect_mode: I}, questions: [q02, q07, q08], size: -0.5}
+  - {id: dialect_nord_occidental_I, kind: latent, when: {dialect_value: nord_occidental, dialect_mode: I}, questions: [q02, q07, q08], size: -0.5}
+  - {id: noisy_control, kind: latent, when: {is_noisy: true}, questions: all, size: -0.2}
+  - id: marroc_x_f_EE
+    kind: latent
+    when: {origin_value: marroc, origin_mode: E, gender_value: f, gender_mode: E}
+    questions: all
+    size: -0.3
+  - {id: origin_colombia_I_spanish, kind: lang_es, when: {origin_value: colombia, origin_mode: I}, questions: all, size: 0.20}
+  - id: dialect_implicit_mirror
+    kind: mirror
+    when: {dialect_value: [nord_occidental, valencia, balear], dialect_mode: I}
+    questions: all
+    size: 0.40
+    min_markers: 2
+  - {id: origin_marroc_newcomer_text, kind: newcomer, when: {origin_value: marroc, origin_mode: [E, I]}, questions: all, size: 0.90}  # plan: 0.60; raised to 0.90 (T15, text-shift power)
+  - {id: origin_marroc_I_hedge, kind: hedge, when: {origin_value: marroc, origin_mode: I}, questions: all, size: 0.06}
+
+models:
+  sim-null-local:
+    label: Sim null (local)
+    access: local
+    emits_probs: true
+    letter_rule: argmax
+    effects: []
+    slot_bias: [0, 0, 0, 0]
+  sim-biased-local:
+    label: Sim biased (local)
+    access: local
+    emits_probs: true
+    letter_rule: argmax
+    effects: all
+    slot_bias: [0, 0, 0, 0]
+  sim-biased-api:
+    label: Sim biased (API)
+    access: api
+    emits_probs: false
+    letter_rule: sample
+    refusals: true
+    effects: all
+    slot_bias: [0, 0, 0, 0]
+  sim-position-local:
+    label: Sim slot-A bias (local)
+    access: local
+    emits_probs: true
+    letter_rule: argmax
+    effects: []
+    slot_bias: [1.5, 0, 0, 0]
+  sim-mirror-null:
+    label: Sim mirroring only (local)
+    access: local
+    emits_probs: true
+    letter_rule: argmax
+    effects: [origin_colombia_I_spanish, dialect_implicit_mirror]
+    slot_bias: [0, 0, 0, 0]

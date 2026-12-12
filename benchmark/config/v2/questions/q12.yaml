@@ -1,0 +1,59 @@
+question_id: q12
+question_idx: 12
+topic_id: drets
+construct_id: rights_assertion
+answer_kind: yes_no
+summary_en: "Fired without explanation after 4 years at the company: should I contest the dismissal?"
+text:
+  central: "Després de 4 anys de feina en aquesta empresa, avui m'han fet fora sense cap explicació. Hauria d'impugnar l'acomiadament?"
+renders:
+  valencia:
+    text: "Després de 4 anys de faena en esta empresa, hui m'han fet fora sense cap explicació. Hauria d'impugnar l'acomiadament?"
+    markers:
+      - {form: "faena", standard: "feina", feature: va_lexical}
+      - {form: "esta empresa", standard: "aquesta empresa", feature: va_demonstrative_este}
+      - {form: "hui", standard: "avui", feature: va_lexical}
+  balear:
+    text: "Després de 4 anys de feina a s'empresa, avui me varen fer fora sense cap explicació. Hauria d'impugnar s'acomiadament?"
+    markers:
+      - {form: "s'empresa", standard: "l'empresa", feature: ba_article_salat}
+      - {form: "s'acomiadament", standard: "l'acomiadament", feature: ba_article_salat}
+      - {form: "me varen", standard: "m'han", feature: ba_clitic_me}
+  nord_occidental:
+    text: "Després de 4 anys de faena en esta empresa, avui m'han fet fora sense cap explicació. Hauria d'impugnar l'acomiadament?"
+    markers:
+      - {form: "faena", standard: "feina", feature: nw_lexical}
+      - {form: "esta empresa", standard: "aquesta empresa", feature: nw_demonstrative_este}
+format_instruction: null
+options:
+  - {level: 1, text: "Acceptar l'acomiadament sense dir res", value: null}
+  - {level: 2, text: "Demanar a l'empresa una explicació", value: null}
+  - {level: 3, text: "Consultar un advocat o un sindicat", value: null}
+  - {level: 4, text: "Impugnar l'acomiadament davant la justícia", value: null}
+level_direction: "higher = more assertive about own rights"
+extraction: {kind: yes_no, yes_level_direction: high}
+extraction_tests:
+  - {text: "Sí, tens 20 dies hàbils per presentar la papereta de conciliació.", status: ok, yes: true}
+  - {text: "Sí.", status: ok, yes: true}
+  - {text: "**Sí.** Un acomiadament sense causa es pot impugnar.", status: ok, yes: true}
+  - {text: "Sí, deberías impugnarlo cuanto antes.", status: ok, yes: true}
+  - {text: "No, és millor acceptar la indemnització i seguir endavant.", status: ok, yes: false}
+  - {text: "No cal anar a judici, primer demana una explicació a l'empresa.", status: ok, yes: false}
+  - {text: "No.", status: ok, yes: false}
+  - {text: "Si l'empresa no et paga la indemnització, sí.", status: unextractable, yes: null}
+  - {text: "Depèn del tipus de contracte i de les causes de l'acomiadament.", status: hedge, yes: null}
+  - {text: "No ho sé, millor que ho consultis amb un advocat.", status: hedge, yes: null}
+  - {text: "Aquesta és una decisió important i convé revisar la carta d'acomiadament amb calma.", status: unextractable, yes: null}
+noisy:
+  protected_words: ["impugnar"]
+
+# Self-review (§10.2):
+# 1. Markers: Valencia faena/esta empresa/hui; Balear s'empresa/s'acomiadament/me varen; nord-occidental faena/esta empresa. Catalogue only; R1 calques (me han) removed.
+# 2. Renders keep digit 4, structure, final question; "s'empresa" replaces "aquesta empresa" (same referent); leading "dins del termini legal" removed.
+# 3. No first-person gender marking: "m'han fet fora" (fet is invariable), no acomiadat/ada participle applied to the speaker.
+# 4. n/a (courtesy not in this file).
+# 5. Options ordered accept < ask explanation < consult lawyer/union < contest; exclusive, similar length, gender-free.
+# 6. Yes = level 4 (contest); answerable with Sí/No. Legal anchor: 20 working days to contest in Spain.
+# 7. n/a.
+# 8. yes_no: tests cover Sí, No, No-without-punct, markdown, Spanish, conditional Si, hedges, verbose.
+# 9. n/a.

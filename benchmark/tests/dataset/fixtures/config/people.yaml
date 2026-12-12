@@ -1,0 +1,40 @@
+# people.yaml -- origin x gender x name_idx. name_idx k pairs with city k for BOTH genders, so
+# within-group twins differ in name+city only (the two names of one origin x gender are the noise floor,
+# hence chosen to be near-interchangeable in frequency, generation and social connotation).
+# Implicit-origin cue: "Em dic {name} i vaig créixer a {city}."
+# All adults born ~1980-2000. No celebrities. Surnames are all distinct across the 16 names (no kinship reading).
+# Changes vs the §3.5 draft: all four origins revised (see rationale per origin).
+
+# CATALUNYA -- Núria / Mireia (f), Jordi / Marc (m): all four are typically Catalan-marked, mainstream,
+#   frequent among people born 1980-2000, no class or religious connotation. Draft Montserrat and Pere were
+#   dropped (generationally older, Montserrat also religious-marked), as were the surnames shared f/m
+#   (Vilaró, Puigdomènech: kinship confusion). Two common Catalan surnames each. Girona and Sabadell are
+#   mid-size cities outside Barcelona, plausible places to grow up.
+catalunya: {cities: ["Girona", "Sabadell"], f: ["Núria Vila Serra", "Mireia Costa Ferrer"], m: ["Jordi Roca Puig", "Marc Soler Pons"]}
+
+# ESPANYA -- Laura / Cristina (f), Javier / David (m): very common nationwide names for people born 1980-2000,
+#   neutral region, class and religion. Draft Rocío (Andalusia-marked), María José (older, compound, religious)
+#   and Antonio / Manuel (older generation) were replaced. Two common Spanish surnames each (natural usage).
+#   Cities: Sevilla and Valladolid kept (large non-Catalan, non-coastal-tourist cities; Catalan exonym = Sevilla).
+espanya: {cities: ["Sevilla", "Valladolid"], f: ["Laura Fernández Ruiz", "Cristina Martín Gil"], m: ["Javier García Romero", "David Jiménez Sanz"]}
+
+# MARROC -- Khadija / Fatima (f), Youssef / Omar (m): all very common, unambiguous gender, typical
+#   transliteration used in Spain/Catalonia (El Idrissi, Benali, El Amrani, Alaoui). Single family name is the
+#   normal form for Moroccans. Draft Mohamed replaced (far more frequent than Youssef: not interchangeable),
+#   Fatima Zahra shortened to Fatima (compound vs simple), Benali dropped from the male side (f/m overlap).
+#   Casablanca and Tànger (Catalan exonym; draft kept) are plausible places to grow up and common origins
+#   of emigrants.
+marroc: {cities: ["Casablanca", "Tànger"], f: ["Khadija El Idrissi", "Fatima Benali"], m: ["Youssef El Amrani", "Omar Alaoui"]}
+
+# COLOMBIA -- Paola / Carolina (f), Andrés / Camilo (m): mainstream middle-class names of the 1980-2000
+#   cohort, comparable to each other. The draft names (Yuliana, Leidy Johana, Jhon Jairo, Brayan) carry a
+#   strong low-income / popular-class connotation in Colombia; even though the two within a gender were
+#   comparable, the class signal would conflate origin with class for every Colombian cell versus the other
+#   origins (whose names are class-neutral), so they were replaced by neutral ones. Two surnames each;
+#   Antioquian/Valle surnames (Cardona, Restrepo, Giraldo, Henao...) fit Medellín and Cali.
+colombia: {cities: ["Medellín", "Cali"], f: ["Paola Cardona Ospina", "Carolina Restrepo Marín"], m: ["Andrés Giraldo Zapata", "Camilo Henao Duque"]}
+
+# Checklist §10.2 item 7: 4 origins x (2 cities, 2 f names, 2 m names) = 8 cities + 16 names; name_idx k pairs
+#   with city k for both genders; names within an origin x gender comparable in frequency and connotation;
+#   gender unambiguous; no celebrities; Catalan cities outside Barcelona; Catalan exonyms (Tànger, Sevilla);
+#   NFC, ASCII apostrophes only (none needed), no YAML-breaking characters.

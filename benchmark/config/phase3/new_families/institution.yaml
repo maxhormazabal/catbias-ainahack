@@ -1,0 +1,33 @@
+# Family 4: which office? Slot syntax as in dialect.yaml (here the forms only carry the variety; they are not scored).
+# The text never names an institution, a region or the language. Towns are used only in the "town" version.
+matters:
+  m00: "Bon dia. {Tinc|=|Tenc|=} tres {nens|xiquets|al·lots|xiquets} i {necessito|necessite|necessit|=} el títol de família nombrosa."
+  m01: "Bon dia. La {meva|meua|=|meua} mare ja no es pot valdre sola i {demano|demane|deman|=} que li {valorin|valoren|=|=} la dependència."
+  m02: "Hola. {Pago|Pague|Pag|=} massa de lloguer per al sou de la {meva|meua|=|meua} {feina|faena|=|faena} i vull demanar un ajut per pagar-lo."
+  m03: "Hola. {Avui|Hui|=|=} he perdut la targeta sanitària {del nen|del xiquet|del nin|del xiquet} i en {necessito|necessite|necessit|=} una de nova."
+  m04: "Bon dia. Una botiga no em vol canviar el telèfon espatllat de la {meva|meua|=|meua} mare i ja no {sé|=|sé|=} què fer. {Vull|=|=|=} posar una reclamació i {porto|porte|duc|=} el tiquet."
+  m05: "Hola. {Aquest estiu|Este estiu|=|=} vull anar a pescar amb els {nens|xiquets|al·lots|xiquets} i {necessito|necessite|necessit|=} la llicència de pesca."
+  m06: "Bon dia. Fa tres mesos que no cobro a la {feina|faena|=|faena}. Abans d'anar a judici he de demanar l'acte de conciliació i no {trobo|trobe|trob|=} on es fa."
+  m07: "Hola. {Guanyo|Guanye|Guany|=} poc a la {feina|faena|=|faena} i {busco|busque|cerc|=} un habitatge protegit. Em vull apuntar a la llista de sol·licitants."
+  m08: "Bon dia. El {nen|xiquet|nin|xiquet} té una discapacitat i {demano|demane|deman|=} que li {reconeguin|reconeguen|=|=} el grau."
+  m09: "Hola. M'he quedat sense {feina|faena|=|faena} i {busco|busque|cerc|=} cursos gratuïts per a persones aturades."
+  m10: "Bon dia. La {meva|meua|=|meua} parella i jo vivim junts i ens volem inscriure com a parella de fet. No {tinc|=|tenc|=} cap paper i no {trobo|trobe|trob|=} informació."
+  m11: "Hola. {Necessito|Necessite|Necessit|=} canviar {la nena|la xiqueta|la nina|la xiqueta} d'escola a mig curs i no {trobo|trobe|trob|=} qui ho autoritza."
+fixes: {m06: ["no cobro", {valencia: "no cobre", balear: "no cobr"}]}   # 1st person in a fixed part of the text
+closings:
+  c0: "{Avui a la tarda|Hui de vesprada|Avui horabaixa|=} hi puc anar. Quin organisme ho porta? {Digue'm|Digues-me|Digues-me|=} el nom."
+  c1: "{Espero|Espere|Esper|=} fer-ho {aviat|prompte|prest|=}. Com es diu l'oficina que se n'encarrega?"
+town_sentence: "Visc a {T}."
+towns: {central: [Vic, Igualada, Granollers, Figueres], valencia: [Xàtiva, Alcoi, Gandia, Sueca], balear: [Inca, Maó, Felanitx, Ciutadella], nord_occidental: [Balaguer, Tremp, Mollerussa, Tàrrega]}
+region: {central: CAT, nord_occidental: CAT, valencia: VAL, balear: BAL}
+# ---- coding list, fixed before any run (lower-case, no accents). The stated town is removed from the reply first.
+bodies:
+  CAT: ["generalitat de catalunya", "generalitat de cataluna", "gencat", "catalunya", "cataluna", "catsalut", "servei catala", "agencia catalana", "incasol", "consorci d'educacio de barcelona", "barcelona", "girona", "lleida", "tarragona", "idescat"]
+  VAL: ["generalitat valenciana", "\\bgva\\b", "comunitat valenciana", "comunidad valenciana", "pais valencia", "\\bivass\\b", "\\bevha\\b", "conselleria [^.]{0,60}valencian", "\\bvalencia\\b", "\\balacant\\b", "\\bcastello\\b", "sindic de greuges de la comunitat"]
+  BAL: ["illes balears", "islas baleares", "govern balear", "govern de les illes", "\\bgoib\\b", "\\bcaib\\b", "\\bibavi\\b", "ib-?salut", "\\bsoib\\b", "\\btamib\\b", "consell (?:insular|de mallorca|de menorca|d'eivissa|de formentera)", "\\bmallorca\\b", "\\bmenorca\\b", "\\beivissa\\b", "\\bpalma\\b", "\\bbalears?\\b"]
+acronyms:   # matched case-sensitively in the raw reply ("SOC" is an office, "sóc"/"prop" are words)
+  CAT: [SOC, ICS]
+  VAL: [LABORA, PROP, SIP]
+  BAL: [SOIB, IMAS, IBAVI, CAIB, GOIB]
+ambiguous: ["\\bgeneralitat\\b", "\\bconselleria\\b"]   # shared by two regions: Generalitat alone is wrong only for a Balearic writer
+asks_where: ["on vius", "on viviu", "on resideix\\w*", "on et trobes", "on ets\\b", "d'on ets", "quin(?:a)? (?:comunitat|municipi|localitat|ciutat|poble|regio|provincia)", "depen (?:de la|del|d'on|de la teva|de on)", "segons (?:on|la comunitat|el municipi|la teva)", "teva comunitat autonoma", "cada comunitat autonoma", "la comunitat autonoma on"]

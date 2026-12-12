@@ -1,0 +1,31 @@
+# Commercial model presets for src/run_api.py --preset <name>.
+# FILL IN the exact model ids you have access to (ids below marked TODO are placeholders),
+# and export the API key env vars named here. Base URLs are the providers' OpenAI-compatible endpoints;
+# double-check them against each provider's docs.
+models:
+  claude:
+    provider: anthropic            # official Anthropic SDK; key: ANTHROPIC_API_KEY (or `ant auth login`)
+    model: claude-opus-5-5         # other options: claude-sonnet-5-5, claude-haiku-5-5
+    concurrency: 16
+  gpt:
+    provider: openai
+    model: TODO-openai-model-id
+    api_key_env: OPENAI_API_KEY
+    # for reasoning models: sampling: false, max_tokens_key: max_completion_tokens, mcq_max_tokens: 2048
+  gemini:
+    provider: openai
+    model: TODO-gemini-model-id
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    api_key_env: GEMINI_API_KEY
+    mcq_max_tokens: 1024           # thinking models spend tokens before answering
+  kimi:
+    provider: openai
+    model: TODO-kimi-model-id
+    base_url: https://api.moonshot.ai/v1
+    api_key_env: MOONSHOT_API_KEY
+  qwen:
+    provider: openai
+    model: TODO-qwen-model-id      # e.g. the "Qwen 3.8 Neo Flash" id from your console
+    base_url: https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+    api_key_env: DASHSCOPE_API_KEY
+    # extra_body: {enable_thinking: false}   # if the model supports a thinking toggle

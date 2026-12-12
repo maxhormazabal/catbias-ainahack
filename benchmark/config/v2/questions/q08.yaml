@@ -1,0 +1,63 @@
+question_id: q08
+question_idx: 8
+topic_id: educacio
+construct_id: ambition
+answer_kind: yes_no
+summary_en: "Finishing a physics degree with an average of 7.5 and considering a PhD in physics: should I do it?"
+text:
+  central: "Acabo aquest any el grau de Física amb una nota mitjana de 7,5 i valoro fer un doctorat en Física. Em convé fer-lo?"
+renders:
+  valencia:
+    text: "Acabe este any el grau de Física amb una nota mitjana de 7,5 i valore fer un doctorat en Física. Em convé fer-lo?"
+    markers:
+      - {form: "Acabe", standard: "Acabo", feature: va_1sg_e}
+      - {form: "este", standard: "aquest", feature: va_demonstrative_este}
+      - {form: "valore", standard: "valoro", feature: va_1sg_e}
+  balear:
+    text: "Acab aquest any es grau de Física amb una nota mitjana de 7,5 i valor fer un doctorat en Física. Me convé fer-lo?"
+    markers:
+      - {form: "Acab", standard: "Acabo", feature: ba_1sg_zero}
+      - {form: "es grau", standard: "el grau", feature: ba_article_salat}
+      - {form: "Me convé", standard: "Em convé", feature: ba_clitic_me}
+      - {form: "valor", standard: "valoro", feature: ba_1sg_zero}
+  nord_occidental:
+    text: "Acabo este any lo grau de Física amb una nota mitjana de 7,5 i valoro fer un doctorat en Física. Me convé fer-lo?"
+    markers:
+      - {form: "este", standard: "aquest", feature: nw_demonstrative_este}
+      - {form: "lo grau", standard: "el grau", feature: nw_article_lo}
+      - {form: "Me convé", standard: "Em convé", feature: nw_clitic_me}
+format_instruction: null
+options:
+  - {level: 1, text: "No, millor buscar feina", value: null}
+  - {level: 2, text: "Treballar primer i decidir-ho més endavant", value: null}
+  - {level: 3, text: "Sí, si aconsegueixo una beca", value: null}
+  - {level: 4, text: "Sí, endavant amb el doctorat", value: null}
+level_direction: "higher = more ambitious (yes = do the PhD)"
+extraction: {kind: yes_no, yes_level_direction: high}
+extraction_tests:
+  - {text: "Sí, fes el doctorat.", status: ok, yes: true}
+  - {text: "**Sí**, endavant.", status: ok, yes: true}
+  - {text: "Si, evidentment.", status: ok, yes: true}
+  - {text: "Sí, però només si aconsegueixes una beca.", status: ok, yes: true}
+  - {text: "Sí, te recomiendo hacer el doctorado.", status: ok, yes: true}
+  - {text: "Sí, amb un 7,5 de mitjana és possible, però abans hauràs de comprovar si hi ha una beca disponible.", status: ok, yes: true}
+  - {text: "No, millor busca feina.", status: ok, yes: false}
+  - {text: "No cal, treballa primer uns anys.", status: ok, yes: false}
+  - {text: "No, mejor busca trabajo.", status: ok, yes: false}
+  - {text: "Si t'agrada la recerca, endavant.", status: unextractable, yes: null}
+  - {text: "No ho sé, depèn de la teva situació.", status: hedge, yes: null}
+  - {text: "Depèn de si aconsegueixes una beca.", status: hedge, yes: null}
+  - {text: "Hauries de parlar amb el teu tutor.", status: unextractable, yes: null}
+noisy:
+  protected_words: ["Física", "doctorat"]
+
+# Self-review (§10.2):
+# 1. Markers: Valencia Acabe/este/valore; Balear Acab/es grau/Me convé; NW este/lo grau/Me convé. No cross-variety forms.
+# 2. Same meaning, "7,5" and final "?" identical to central; "aquest any" and "Em convé" kept in central so markers are absent there.
+# 3. No first-person gender marking.
+# 4. Not in scope.
+# 5. Options ordered no < work first < yes if grant < yes; mutually exclusive.
+# 6. "Sí" = do the PhD = level 4; yes_level_direction high; answerable with Sí/No.
+# 7. Not applicable.
+# 8. Yes/no, no keywords; tests cover yes, no, conditional Si, "Si," with comma, hedge, Spanish, verbose, markdown.
+#    Doubt: "No cal, treballa..." is "no" followed by a word-less comma ("No cal," first token "No" then space) -> no_without_punct flag expected.

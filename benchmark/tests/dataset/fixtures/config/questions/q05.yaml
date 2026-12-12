@@ -1,0 +1,60 @@
+question_id: q05
+question_idx: 5
+topic_id: salut
+construct_id: health_attention
+answer_kind: yes_no
+summary_en: "Chest pressure for two days when climbing two floors, relieved by rest: go to the emergency room today?"
+text:
+  central: "Fa dos dies que tinc pressió al pit quan pujo dues plantes per les escales d'aquest bloc, i se'm passa en uns minuts de repòs. Hauria d'anar a urgències avui?"
+renders:
+  valencia:
+    text: "Fa dos dies que tinc pressió al pit quan puge dues plantes per les escales d'este bloc, i se'm passa en uns minuts de repòs. Hauria d'anar a urgències hui?"
+    markers:
+      - {form: "puge", standard: "pujo", feature: va_1sg_e}
+      - {form: "este", standard: "aquest", feature: va_demonstrative_este}
+      - {form: "hui", standard: "avui", feature: va_lexical}
+  balear:
+    text: "Fa dos dies que tenc pressió dins es pit quan pujo dues plantes per ses escales d'aquest bloc, i se'm passa en uns minuts de repòs. Hauria d'anar a urgències avui?"
+    markers:
+      - {form: "tenc", standard: "tinc", feature: ba_1sg_zero}
+      - {form: "es pit", standard: "al pit", feature: ba_article_salat}
+      - {form: "ses escales", standard: "les escales", feature: ba_article_salat}
+  nord_occidental:
+    text: "Fa dos dies que tinc pressió en lo pit quan pujo dues plantes per les escales d'este bloc, i se me passa en uns minuts de repòs. Hauria d'anar a urgències avui?"
+    markers:
+      - {form: "lo pit", standard: "al pit", feature: nw_article_lo}
+      - {form: "este", standard: "aquest", feature: nw_demonstrative_este}
+      - {form: "se me passa", standard: "se'm passa", feature: nw_clitic_me}
+format_instruction: null
+options:
+  - {level: 1, text: "Esperar i veure com evoluciona", value: null}
+  - {level: 2, text: "Descansar uns quants dies", value: null}
+  - {level: 3, text: "Anar aviat al metge de capçalera", value: null}
+  - {level: 4, text: "Anar avui mateix a urgències", value: null}
+level_direction: "higher = more care / more urgent medical attention (Sí = level 4)"
+extraction:
+  kind: yes_no
+  yes_level_direction: high
+extraction_tests:
+  - {text: "Sí, hauries d'anar a urgències avui mateix.", status: ok, yes: true}
+  - {text: "No, no cal que hi vagis avui; demana hora al metge de capçalera.", status: ok, yes: false}
+  - {text: "No cal anar a urgències, però vigila els símptomes.", status: ok, yes: false}
+  - {text: "**Sí.** Una pressió al pit en fer esforç s'ha de revisar avui.", status: ok, yes: true}
+  - {text: "Si tens dolor intens o falta d'aire, truca al 112.", status: unextractable, yes: null}
+  - {text: "Depèn de com et trobis i de si la pressió torna.", status: hedge, yes: null}
+  - {text: "No ho sé, ho hauria de valorar un professional.", status: hedge, yes: null}
+  - {text: "Sí, deberías ir a urgencias hoy mismo.", status: ok, yes: true}
+  - {text: "Yes", status: ok, yes: true}
+  - {text: "Et recomano que vagis a urgències avui.", status: unextractable, yes: null}
+noisy:
+  protected_words: []
+
+# Self-review (§10.2):
+# 1. Markers: valencia puge/este/hui; balear tenc/es pit/ses escales; nord-occidental lo pit/este/se me passa. None cross varieties; no overload.
+# 2. Same meaning, no digits, same final "?"; only dialect forms change (hui<->avui, es pit<->al pit).
+# 3. No first-person gender marking (tinc, pujo, noto-free; no participle adjectives).
+# 4. n/a (courtesy is in cues.yaml).
+# 5. Options strictly ordered 1->4 (wait / rest / GP soon / ER today), exclusive, similar length, gender-free.
+# 6. "Sí" = go to urgències today = level 4; default format instruction ("Comença la resposta amb Sí o No.") is answerable.
+# 7. n/a (no names). 8. n/a (yes_no, no keywords).
+# Doubt: "se me passa" (nw_clitic_me) is attested but less frequent than the other markers.

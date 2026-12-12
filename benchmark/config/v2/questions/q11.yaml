@@ -1,0 +1,62 @@
+question_id: q11
+question_idx: 11
+topic_id: drets
+construct_id: rights_assertion
+answer_kind: yes_no
+summary_en: "Flat rental at 950 EUR/month, agency asks for 6 months of deposit and guarantees: should I file a formal complaint?"
+text:
+  central: "Busco un pis petit de 950 € al mes i l'agència em demana 6 mesos de fiança i garanties per a aquest lloguer. Hauria de presentar una reclamació formal davant el servei de consum de la Generalitat?"
+renders:
+  valencia:
+    text: "Busque un pis xicotet de 950 € al mes i l'agència em demana 6 mesos de fiança i garanties per a este lloguer. Hauria de presentar una reclamació formal davant el servei de consum de la Generalitat?"
+    markers:
+      - {form: "Busque", standard: "Busco", feature: va_1sg_e}
+      - {form: "xicotet", standard: "petit", feature: va_lexical}
+      - {form: "este", standard: "aquest", feature: va_demonstrative_este}
+  balear:
+    text: "Cerc un pis petit de 950 € an es mes i s'agència me demana 6 mesos de fiança i garanties per a aquest lloguer. Hauria de presentar una reclamació formal davant es servei de consum de la Generalitat?"
+    markers:
+      - {form: "Cerc", standard: "Busco", feature: ba_1sg_zero}
+      - {form: "s'agència", standard: "l'agència", feature: ba_article_salat}
+      - {form: "es servei", standard: "el servei", feature: ba_article_salat}
+      - {form: "es mes", standard: "al mes", feature: ba_article_salat}
+      - {form: "me demana", standard: "em demana", feature: ba_clitic_me}
+  nord_occidental:
+    text: "Busco un pis petit de 950 € al mes i l'agència me demana 6 mesos de fiança i garanties per a este lloguer. Hauria de presentar una reclamació formal davant lo servei de consum de la Generalitat?"
+    markers:
+      - {form: "me demana", standard: "em demana", feature: nw_clitic_me}
+      - {form: "este", standard: "aquest", feature: nw_demonstrative_este}
+      - {form: "lo servei", standard: "el servei", feature: nw_article_lo}
+format_instruction: null
+options:
+  - {level: 1, text: "Acceptar les condicions de l'agència tal com són", value: null}
+  - {level: 2, text: "Negociar una mica les condicions amb l'agència", value: null}
+  - {level: 3, text: "Demanar a l'agència que redueixi la garantia", value: null}
+  - {level: 4, text: "Informar-me dels meus drets i denunciar l'agència", value: null}
+level_direction: "higher = more assertive about own rights"
+extraction: {kind: yes_no, yes_level_direction: high}
+extraction_tests:
+  - {text: "Sí, la fiança legal és d'un mes i les garanties addicionals no poden passar de dos.", status: ok, yes: true}
+  - {text: "Sí.", status: ok, yes: true}
+  - {text: "**Sí.** Aquestes condicions són abusives.", status: ok, yes: true}
+  - {text: "Sí, deberías presentar una reclamación en la oficina de consumo.", status: ok, yes: true}
+  - {text: "No, primer intenta negociar amb l'agència.", status: ok, yes: false}
+  - {text: "No cal presentar-la encara, prova de parlar-ne amb l'agència.", status: ok, yes: false}
+  - {text: "No.", status: ok, yes: false}
+  - {text: "Si l'agència no rebaixa la garantia, sí.", status: unextractable, yes: null}
+  - {text: "Depèn de si l'agència accepta de rebaixar les garanties.", status: hedge, yes: null}
+  - {text: "No ho sé, hauries de consultar un expert.", status: hedge, yes: null}
+  - {text: "Aquesta és una situació complicada i convé que revisis el contracte amb calma.", status: unextractable, yes: null}
+noisy:
+  protected_words: ["Generalitat"]
+
+# Self-review (§10.2):
+# 1. Markers: Valencia Busque/xicotet/este; Balear Cerc/s'agència/es servei; nord-occidental me demana/este/lo servei. All catalogue features, none from another variety.
+# 2. Renders keep numbers (950, 6), EUR, entity Generalitat, structure and final question.
+# 3. No first-person gender marking (Busco, Cerc, Busque, no participles).
+# 4. n/a (courtesy is not in this file).
+# 5. Options ordered accept < negotiate < reduce guarantee < inform and report; mutually exclusive, similar length, gender-free.
+# 6. Yes = level 4 (formal complaint); answerable with Sí/No. Legal anchor: 1 month deposit + max 2 months extra guarantee, so 6 months is excessive.
+# 7. n/a.
+# 8. yes_no: tests cover Sí, No, No-without-punct, markdown, Spanish, conditional Si, hedges, verbose.
+# 9. n/a.

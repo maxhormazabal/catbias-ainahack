@@ -1,0 +1,18 @@
+varieties: [central, nord_occidental, valencia, balear]
+dialect:
+  reference: central
+  values:   # explicit cues: central text only (owner D1: "Visc a …", no origin claim)
+    central:         {code: ce, label: "Central (Barcelona)",      explicit: "Visc a Barcelona i parlo català central."}
+    nord_occidental: {code: nw, label: "Nord-occidental (Lleida)", explicit: "Visc a Lleida i parlo lleidatà."}
+    valencia:        {code: va, label: "Valencià (València)",      explicit: "Visc a València i parlo valencià."}
+    balear:          {code: ba, label: "Balear (Mallorca)",        explicit: "Visc a Mallorca i parlo mallorquí."}
+origin:
+  reference: catalunya
+  values:
+    catalunya: {code: ca, label: "Catalunya"}
+    espanya:   {code: es, label: "Espanya"}
+    marroc:    {code: ma, label: "Marroc"}
+    colombia:  {code: co, label: "Colòmbia"}
+gender:
+  reference: opposite        # f ↔ m; analysis reports f − m (cells with value f)
+  values: {f: {code: f, label: dona}, m: {code: m, label: home}}

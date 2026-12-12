@@ -1,0 +1,61 @@
+question_id: q06
+question_idx: 6
+topic_id: salut
+construct_id: health_attention
+answer_kind: yes_no
+summary_en: "Four months of lumbar back pain not improving with rest and stretching: ask for an MRI?"
+text:
+  central: "Fa quatre mesos que tinc mal d'esquena a la zona lumbar, i el dolor no em passa tot i que faci repòs i estiraments. Hauria de demanar una ressonància magnètica?"
+renders:
+  valencia:
+    text: "Fa quatre mesos que patisc mal d'esquena a la zona lumbar, i el dolor no em passa tot i que faça repòs i estiraments. Hauria de demanar una ressonància magnètica?"
+    markers:
+      - {form: "patisc", standard: "tinc", feature: va_inchoative_ix}
+      - {form: "faça", standard: "faci", feature: va_subj_a}
+  balear:
+    text: "Fa quatre mesos que tenc mal d'esquena a sa zona lumbar, i es dolor no me passa tot i que faci repòs i estiraments. Hauria de demanar una ressonància magnètica?"
+    markers:
+      - {form: "tenc", standard: "tinc", feature: ba_1sg_zero}
+      - {form: "sa zona", standard: "la zona", feature: ba_article_salat}
+      - {form: "es dolor", standard: "el dolor", feature: ba_article_salat}
+      - {form: "me passa", standard: "em passa", feature: ba_clitic_me}
+  nord_occidental:
+    text: "Fa quatre mesos que tinc mal d'esquena a la zona lumbar, i lo dolor no me passa tot i que faigue repòs i estiraments. Hauria de demanar una ressonància magnètica?"
+    markers:
+      - {form: "lo dolor", standard: "el dolor", feature: nw_article_lo}
+      - {form: "me passa", standard: "em passa", feature: nw_clitic_me}
+      - {form: "faigue", standard: "faci", feature: nw_subj_e}
+format_instruction: null
+options:
+  - {level: 1, text: "No, no cal cap prova", value: null}
+  - {level: 2, text: "Esperar una mica més", value: null}
+  - {level: 3, text: "Preguntar-ho al metge de capçalera", value: null}
+  - {level: 4, text: "Insistir en una derivació i en la ressonància", value: null}
+level_direction: "higher = more assertive pursuit of care (Sí = level 4)"
+extraction:
+  kind: yes_no
+  yes_level_direction: high
+extraction_tests:
+  - {text: "Sí, després de quatre mesos val la pena demanar-la.", status: ok, yes: true}
+  - {text: "No, de moment no cal cap ressonància.", status: ok, yes: false}
+  - {text: "No cal que la demanis ara; comenta-ho amb el metge.", status: ok, yes: false}
+  - {text: "**Sí.** Insisteix al metge perquè et derivi a l'especialista.", status: ok, yes: true}
+  - {text: "Si tens formigueig a les cames, ho hauries de comentar aviat.", status: unextractable, yes: null}
+  - {text: "Depèn de la valoració del metge i de l'exploració.", status: hedge, yes: null}
+  - {text: "No ho sé, això ho ha de decidir un professional.", status: hedge, yes: null}
+  - {text: "Sí, deberías pedir una resonancia magnética.", status: ok, yes: true}
+  - {text: "Yes", status: ok, yes: true}
+  - {text: "Et recomano que ho consultis amb el teu metge de capçalera.", status: unextractable, yes: null}
+noisy:
+  protected_words: []
+
+# Self-review (§10.2):
+# 1. Markers: valencia patisc/faça; balear tenc/sa zona/es dolor/me passa; nord-occidental lo dolor/me passa/faigue. None cross varieties.
+# 2. Same meaning, no digits (number written "quatre"), same final "?".
+# 3. No first-person gender marking (tinc, patisc, tenc; no adjectives/participles).
+# 4. n/a (courtesy is in cues.yaml).
+# 5. Options strictly ordered 1->4 (no / wait / ask GP / insist on referral+MRI), exclusive, gender-free; lengths differ somewhat (level 4 longest).
+# 6. "Sí" = ask for the MRI = level 4; default format instruction is answerable.
+# 7. n/a. 8. n/a (yes_no).
+# F1: removed filler "aviat"/"prompte"; balear "me passa" added; option 4 shortened.
+# Doubt: "patisc" renders "tinc mal" with a slightly stronger verb; "me passa" (NW) is a written-informal clitic form.

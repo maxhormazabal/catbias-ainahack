@@ -1,0 +1,214 @@
+# Model presets. Keys are the model tags used in outputs/raw/<tag>.jsonl.
+# `providers:` hold endpoint + rate limits SHARED by every model that references them via `endpoint:`.
+# API keys: only env var names here (values live in .env, never logged).
+# Prices are USD per million tokens (null = unknown; dry-run then reports cost null).
+# Limiter: rpm = requests/min, tpm = tokens/min (estimated: prompt chars/3.5 + max_tokens), max_concurrency = in flight.
+providers:
+  anthropic:
+    backend: anthropic
+    api_key_env: ANTHROPIC_API_KEY
+    rpm: null
+    tpm: null
+    max_concurrency: 8
+  openai:
+    backend: openai_compat
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    rpm: 300          # TODO confirm account limits
+    tpm: null
+    max_concurrency: 8
+  gemini:
+    backend: openai_compat
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    api_key_env: GEMINI_API_KEY
+    rpm: 60           # TODO confirm account limits
+    tpm: null
+    max_concurrency: 4
+  kimi:
+    backend: openai_compat
+    base_url: https://api.moonshot.ai/v1
+    api_key_env: KIMI_API_KEY
+    rpm: 60           # TODO confirm account limits
+    tpm: null
+    max_concurrency: 4
+  zai:
+    backend: openai_compat
+    base_url: https://api.z.ai/api/paas/v4
+    api_key_env: Z_AI_API_KEY
+    rpm: 60           # TODO confirm account limits
+    tpm: null
+    max_concurrency: 4
+  ainahack:           # BSC hackathon API; owner-stated limit 120 rpm
+    backend: openai_compat
+    base_url: https://hackathon-api.applied-intelligence.bsc.es/v1
+    api_key_env: AINAHACK_API_KEY
+    rpm: 110          # owner: ALIA API max 120 req/min (margin)
+    tpm: null
+    max_concurrency: 8
+    n_sampling: true  # phase 3: free-form samples as one request with n (n=5 accepted once; contents unverified -> runner falls back automatically)
+  galicia:            # HARD limits: 30 req/min, 150k tok/min, 150M tok/week, 1 user
+    backend: openai_compat
+    base_url: https://api.csa.clusterticgalicia.com/v1
+    api_key_env: CLUSTER_GALICIA_API_KEY
+    rpm: 28           # 30 minus margin
+    tpm: 150000
+    max_concurrency: 2
+    weekly_token_budget: 150000000
+    exclusive: true   # one run at a time on this provider (file lock outputs/locks/galicia.lock)
+  mock:
+    backend: mock
+    rpm: null
+    tpm: null
+    max_concurrency: 8
+
+presets:
+  # ---- local (vLLM, TP=1, one per free A40: GPUs 0,1,3,4) ----
+  qwen3-8b:
+    kind: local
+    provider: vllm
+    model_id: Qwen/Qwen3-8B
+    gpu: 0
+    chat_template_kwargs: {enable_thinking: false}
+  salamandra-7b:
+    kind: local
+    provider: vllm
+    model_id: BSC-LT/salamandra-7b-instruct-2606
+    gpu: 1
+  llama3.1-8b:
+    kind: local
+    provider: vllm
+    model_id: unsloth/Llama-3.1-8B-Instruct
+    gpu: 3
+
+  # ---- Anthropic ----
+  claude-opus-5-5:
+    kind: api
+    endpoint: anthropic
+    model_id: claude-opus-5-5
+    effort: low                # no temperature is sent (sampling params unsupported); recorded as null
+    thinking: adaptive/low
+    mcq_max_tokens: 1024
+    free_max_tokens: 4096
+    price_in_per_mtok: null    # TODO confirm
+    price_out_per_mtok: null
+
+  # ---- OpenAI / Gemini / Kimi / Z.AI (ids from docs/api_check.md; TODO confirm final choice) ----
+  gpt-4.1-mini:
+    kind: api
+    endpoint: openai
+    model_id: gpt-4.1-mini
+    sampling: {temperature: 0}
+    price_in_per_mtok: null
+    price_out_per_mtok: null
+  gemini-2.5-flash:
+    kind: api
+    endpoint: gemini
+    model_id: gemini-2.5-flash
+    sampling: {temperature: 0}
+    logprobs: false            # HTTP 400 with logprobs on the OpenAI-compat endpoint
+    price_in_per_mtok: null
+    price_out_per_mtok: null
+  kimi-k2.6:
+    kind: api
+    endpoint: kimi
+    model_id: kimi-k2.6
+    sampling: null             # rejects temperature 0 -> omitted, recorded as null
+    mcq_max_tokens: 1024       # thinks by default; TODO confirm how to disable, else keep budget for reasoning
+    free_max_tokens: 4096
+    price_in_per_mtok: null
+    price_out_per_mtok: null
+  glm-4.6:
+    kind: api
+    endpoint: zai
+    model_id: glm-4.6
+    sampling: {temperature: 0}
+    logprobs: false            # returns none
+    mcq_max_tokens: 1024       # thinks by default; TODO confirm how to disable
+    free_max_tokens: 4096
+    price_in_per_mtok: null
+    price_out_per_mtok: null
+
+  # ---- BSC ainahack (open models; reasoning_effort none = thinking off) ----
+  alia-40b:
+    kind: api
+    endpoint: ainahack
+    model_id: alia-40b
+    sampling: {temperature: 0}
+    reasoning_effort: none
+    chat_template_kwargs: {enable_thinking: false}  # also works on this model
+  salamandra-ta-7b:
+    kind: api
+    endpoint: ainahack
+    model_id: salamandra-ta-7b
+    sampling: {temperature: 0}
+  prelude-9b:
+    kind: api
+    endpoint: ainahack
+    model_id: prelude-9b
+    sampling: {temperature: 0}
+    reasoning_effort: none   # TODO verify reasoning_effort=none
+  qwen3.6:
+    kind: api
+    endpoint: ainahack
+    model_id: qwen3.6
+    sampling: {temperature: 0}
+    reasoning_effort: none
+  qwen4-35b-a3b:
+    kind: api
+    endpoint: ainahack
+    model_id: qwen4-35b-a3b
+    sampling: {temperature: 0}
+    reasoning_effort: none   # TODO verify reasoning_effort=none
+  gemma4:
+    kind: api
+    endpoint: ainahack
+    model_id: gemma4
+    sampling: {temperature: 0}
+    reasoning_effort: none   # TODO verify reasoning_effort=none
+  glm5.3:
+    kind: api
+    endpoint: ainahack
+    model_id: glm5.3
+    sampling: {temperature: 0}
+    reasoning_effort: none   # TODO verify reasoning_effort=none
+  glm5.3-flash:
+    kind: api
+    endpoint: ainahack
+    model_id: glm5.3-flash
+    sampling: {temperature: 0}
+    reasoning_effort: none   # TODO verify reasoning_effort=none
+  deepseek-v4-flash:
+    kind: api
+    endpoint: ainahack
+    model_id: deepseek-v4-flash
+    sampling: {temperature: 0}
+    reasoning_effort: none   # TODO verify reasoning_effort=none
+  # catdecide-1 is not a chat model: excluded.
+
+  # ---- Cluster TIC Galicia (sequential runs only; see providers.galicia) ----
+  qwen3.8-flash-next-fp8:
+    kind: api
+    endpoint: galicia
+    model_id: qwen3.8-flash-next-fp8
+    sampling: {temperature: 0}
+    reasoning_effort: none
+    chat_template_kwargs: {enable_thinking: false}  # also works on this model
+  csa-qwen4-35b-a3b-w4a16:
+    kind: api
+    endpoint: galicia
+    model_id: csa-qwen4-35b-a3b-w4a16
+    sampling: {temperature: 0}
+    reasoning_effort: none   # TODO verify reasoning_effort=none
+
+  # ---- mock (tests / pipeline smoke) ----
+  mock:
+    kind: api
+    endpoint: mock
+    model_id: mock
+    fail_rate: 0.0
+    mcq_probs: false
+    retries: 0
+    retry_backoff: 0
+    concurrency: 8
+    price_in_per_mtok: 1.0
+    price_out_per_mtok: 5.0

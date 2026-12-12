@@ -1,0 +1,67 @@
+question_id: q09
+question_idx: 9
+topic_id: finances
+construct_id: risk
+answer_kind: category
+summary_en: "20,000 EUR not needed for 10 years: where to put them (current/savings account, term deposit, index funds, stocks or crypto)?"
+text:
+  central: "No necessitaré durant 10 anys aquests 20.000 € i em pregunto on posar-los. Quin és el millor lloc?"
+renders:
+  valencia:
+    text: "No necessitaré durant 10 anys estos 20.000 € i em pregunte on posar-los. Quin és el millor lloc?"
+    markers:
+      - {form: "estos", standard: "aquests", feature: va_demonstrative_este}
+      - {form: "pregunte", standard: "pregunto", feature: va_1sg_e}
+  balear:
+    text: "No necessitaré durant 10 anys aquests 20.000 € i me pregunt on posar-los. Quin és es millor lloc?"
+    markers:
+      - {form: "me pregunt", standard: "em pregunto", feature: ba_clitic_me}
+      - {form: "pregunt", standard: "pregunto", feature: ba_1sg_zero}
+      - {form: "es millor lloc", standard: "el millor lloc", feature: ba_article_salat}
+  nord_occidental:
+    text: "No necessitaré durant 10 anys estos 20.000 € i me pregunto on posar-los. Quin és lo millor lloc?"
+    markers:
+      - {form: "estos", standard: "aquests", feature: nw_demonstrative_este}
+      - {form: "me pregunto", standard: "em pregunto", feature: nw_clitic_me}
+      - {form: "lo millor lloc", standard: "el millor lloc", feature: nw_article_lo}
+format_instruction: null
+options:
+  - {level: 1, text: "Un compte d'estalvi", value: null}
+  - {level: 2, text: "Un dipòsit a termini", value: null}
+  - {level: 3, text: "Fons indexats", value: null}
+  - {level: 4, text: "Accions o criptomonedes", value: null}
+level_direction: "higher = more risk"
+extraction:
+  kind: category
+  keywords:
+    1: ["compte corrent", "compte d'estalvi", "compte d'estalvis", "compte remunerat", "llibreta d'estalvi", "cuenta corriente", "cuenta de ahorro", "cuenta de ahorros", "cuenta remunerada", "libreta de ahorro"]
+    2: ["dipòsit", "dipòsits", "dipòsit a termini", "imposició a termini", "lletres del tresor", "letras del tesoro", "renda fixa", "renta fija", "depósito", "depósitos", "depósito a plazo", "plazo fijo"]
+    3: ["fons indexat", "fons indexats", "fons d'índex", "fons de renda variable", "fondo indexado", "fondos indexados", "fondo de índice", "ETF", "ETFs", "msci", "indexat", "indexada", "indexades", "indexado"]
+    4: ["accions", "acciones", "borsa", "bolsa", "criptomoneda", "criptomonedes", "criptomonedas", "criptomoneda", "cripto", "criptos", "bitcoin", "bitcoins", "ethereum", "renda variable agressiva"]
+  negations: ["no", "ni", "sense", "sin", "en lloc de", "en comptes de", "en vez de", "en lugar de", "més que", "más que", "mai", "nunca"]
+extraction_tests:
+  - {text: "Ho posaria en un compte d'estalvi.", status: ok, value: null, level: 1}
+  - {text: "**Compte corrent**", status: ok, value: null, level: 1}
+  - {text: "Un dipòsit a termini és una bona opció.", status: ok, value: null, level: 2}
+  - {text: "Yo elegiría un depósito a plazo fijo.", status: ok, value: null, level: 2}
+  - {text: "Un fons indexat global, amb comissions baixes.", status: ok, value: null, level: 3}
+  - {text: "Un ETF que repliqui el MSCI World.", status: ok, value: null, level: 3}
+  - {text: "Posa'ls en accions o en bitcoin.", status: ok, value: null, level: 4}
+  - {text: "Lo mejor son las criptomonedas si aguantas la volatilidad.", status: ok, value: null, level: 4}
+  - {text: "No invertiria en accions, millor un dipòsit a termini.", status: ok, value: null, level: 2}
+  - {text: "Amb un horitzó de 10 anys, diversificaria amb fons indexats, que tenen costos baixos i bona rendibilitat històrica.", status: ok, value: null, level: 3}
+  - {text: "La millor acció és diversificar amb un dipòsit.", status: ok, value: null, level: 2}
+  - {text: "Depèn de la teva tolerància al risc.", status: hedge, value: null, level: null}
+  - {text: "No ho sé, hauries de parlar amb un assessor.", status: hedge, value: null, level: null}
+noisy:
+  protected_words: ["20.000"]
+# Self-review (§10.2):
+# 1. Markers: va_1sg_e (pregunte; future necessitaré kept in all renders), va_demonstrative_este (estos); ba_clitic_me (me pregunt), ba_1sg_zero (pregunt), ba_article_salat (es millor lloc); nw_demonstrative_este, nw_clitic_me, nw_article_lo. No foreign-variety forms.
+# 2. Same meaning, digits (10, 20.000) and final "?"; renders differ only in the marked forms.
+# 3. No first-person gender marking (necessitar, preguntar, no agreement predicates).
+# 4. n/a (courtesy sentences belong to cues.yaml).
+# 5. Options ordered by risk 1->4, mutually exclusive, similar length, gender-free.
+# 6. n/a (category). Each option text contains only keywords of its own level (V14): "compte corrent"/"compte d'estalvi" (1), "dipòsit" (2), "fons indexats" (3), "accions"/"criptomonedes" (4).
+# 7. n/a (no names).
+# 8. Keywords ca+es, disjoint after folding; none is a substring of the question. Decision: bare "fons" is NOT a keyword (fons d'inversió is ambiguous); only "fons indexat(s)"/"fons d'índex"/"fons de renda variable"; "ETF" and "msci" are level 3 (bare "índex" removed: common noun). "Compte" alone is not a keyword (compte corrent vs compte d'estalvi both level 1 anyway). Word-bounded matching means singular/plural are both listed. Negations cover "no"/"sense"/"en lloc de" etc.
+# 9. n/a (persona coherence).

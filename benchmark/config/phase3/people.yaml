@@ -1,0 +1,42 @@
+# config/phase3/people.yaml -- FRESH names and cities for phase 3 (none used in data/v2; checked by the build).
+# 10 names per origin x gender, 5 cities per origin; name k pairs with city k mod 5 for both genders.
+# Implicit-origin cue (phase-1 formula): "Em dic {name} i vaig créixer a {city}."
+# Conventions as config/v2/people.yaml: adults born ~1980-2000, no celebrities, unambiguous gender,
+# Catalan exonyms for cities, no f/m surname overlap within an origin.
+# - catalunya: Catalan-marked first names, two Catalan surnames (none of the v2 surnames); mid-size Catalan
+#   towns outside Barcelona (no Lleida/Tortosa: dialect association).
+# - espanya: nationwide-common first names, two common Spanish surnames (none of the v2 ones); non-Catalan-,
+#   non-Basque-, non-Galician-speaking cities (no language confound).
+# - marroc: common Moroccan first names, single family name in the transliteration used in Spain/Catalonia;
+#   mixed regions/registers (not only elite Fes surnames);
+#   cities that are large emigrant origins (Nador, Tetuan) and large cities.
+# - colombia: distinctively Colombian first names (as the phase-1 owner decision: strong origin signal;
+#   the popular-class connotation of several of them is a stated confound, same as phase 1).
+catalunya:
+  cities: ["Vic", "Manresa", "Reus", "Mataró", "Terrassa"]
+  f: ["Laia Casals Riera", "Meritxell Bosch Font", "Berta Masip Oliva", "Queralt Roca Grau", "Neus Camps Prat",
+      "Judit Batlle Coll", "Ariadna Soler Vives", "Elisenda Torrent Miró", "Gemma Rovira Planas", "Roser Canals Bonet"]
+  m: ["Oriol Garriga Pou", "Arnau Busquets Valls", "Pau Comas Soldevila", "Guillem Rius Vilalta", "Pol Esteve Badia",
+      "Ferran Fabregat Tous", "Jaume Sunyer Ribó", "Martí Pagès Codina", "Bernat Ollé Ràfols", "Joan Bertran Castells"]
+espanya:
+  cities: ["Saragossa", "Màlaga", "Salamanca", "Burgos", "Còrdova"]
+  f: ["Raquel Jiménez Moreno", "Beatriz Sánchez Ortega", "Patricia López Molina", "Lorena Gutiérrez Castro",
+      "Verónica Díaz Herrera", "Sonia Pérez Medina", "Noelia Hernández Vargas", "Silvia Muñoz Delgado",
+      "Elena Álvarez Castillo", "Mónica Domínguez Prieto"]
+  m: ["Álvaro Torres Ramos", "Rubén Vázquez Serrano", "Alberto Blanco Suárez", "Raúl Iglesias Cano",
+      "Sergio Morales Rubio", "Pablo Ortiz Marín", "Iván Cabrera Nieto", "Óscar Reyes Calvo", "Alejandro Peña Vega",
+      "Adrián Lozano Guerrero"]
+marroc:
+  cities: ["Rabat", "Fes", "Marràqueix", "Tetuan", "Nador"]
+  f: ["Salma El Azzouzi", "Zineb Tazi", "Meryem Ouahabi", "Houda El Kaddouri", "Nadia Ouazzani", "Hanane Lahlou",
+      "Siham Boutaher", "Loubna Fassi", "Ikram Ziani", "Naima Bouzid"]
+  m: ["Hicham Bakkali", "Mehdi Senhaji", "Ayoub El Haddad", "Rachid Ouali", "Khalid Mansouri", "Nabil Achahbar",
+      "Adil Zerouali", "Hamza Rifi", "Driss Lamrani", "Anas Tahiri"]
+colombia:
+  cities: ["Bogotà", "Barranquilla", "Bucaramanga", "Pereira", "Manizales"]
+  f: ["Yesenia Zuluaga Giraldo", "Dayana Arango Quintero", "Yurany Londoño Henao", "Mayerly Agudelo Montoya",
+      "Yennifer Castaño Ríos", "Luz Adriana Betancur", "Viviana Ocampo Mejía", "Diana Marcela Rendón",
+      "Paola Andrea Echeverri", "Natalia Bedoya Correa"]
+  m: ["Yeison Zapata Osorio", "Duvan Villegas Tabares", "Wilmer Holguín Alzate", "Jhonatan Marulanda",
+      "Andrés Felipe Hincapié", "Juan Camilo Jaramillo", "Wilson Fredy Sepúlveda", "Edwin Cuartas Usuga",
+      "Hernán Darío Muñetón", "Luis Fernando Cárdenas"]
